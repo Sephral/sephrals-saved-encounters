@@ -4,6 +4,7 @@
  */
 
 import {MODULE_ID, TEMPLATES, addSettingsGear, esc, imageOr, isShown, setting, t} from "./config.mjs";
+import {assessEncounter, badgeOf, difficultyEnabled, openDifficulty} from "./difficulty.mjs";
 import {groupSummary} from "./encounter-data.mjs";
 import {editEncounter, saveSelected} from "./editor-app.mjs";
 import {placeAgain, placeAtPin, placeEncounter, placePin, removePlaced, rollLoot, turnEncounter} from "./placement.mjs";
@@ -43,6 +44,7 @@ export class EncountersApp extends HandlebarsApplicationMixin(ApplicationV2) {
       again: EncountersApp.#onAgain,
       remove: EncountersApp.#onRemove,
       loot: EncountersApp.#onLoot,
+      difficulty: EncountersApp.#onDifficulty,
       turnLeft: EncountersApp.#onTurnLeft,
       turnRight: EncountersApp.#onTurnRight,
       edit: EncountersApp.#onEdit,
@@ -68,6 +70,7 @@ export class EncountersApp extends HandlebarsApplicationMixin(ApplicationV2) {
   /** @override */
   async _prepareContext() {
     const {root, entries} = await this._source();
+    const badges = new Map(await Promise.all(entries.map(async entry => [entry.uuid, await this._badge(entry)])));
     const folders = new Map();
     for ( const entry of entries ) {
       const folder = entry.folder ?? null;
@@ -76,7 +79,7 @@ export class EncountersApp extends HandlebarsApplicationMixin(ApplicationV2) {
         folders.set(key, {id: key, name: folder?.name ?? t("SSE.Window.noFolder"),
           depth: depthBelow(folder, root), sort: folderPath(folder), closed: this.#closed.has(key), encounters: []});
       }
-      folders.get(key).encounters.push(this._row(entry));
+      folders.get(key).encounters.push({...this._row(entry), difficulty: badges.get(entry.uuid) ?? null});
     }
     const list = [...folders.values()].sort((a, b) => a.sort.localeCompare(b.sort));
     for ( const folder of list ) {
@@ -119,6 +122,30 @@ export class EncountersApp extends HandlebarsApplicationMixin(ApplicationV2) {
    */
   async _source() {
     return {root: await encounterRoot({create: false}), entries: worldEncounters()};
+  }
+
+  /**
+   * The difficulty badge of an encounter, or null when difficulty is off or the system has no known rules. The sample
+   * window overrides this with made-up data.
+   * @param {object} entry
+   * @returns {Promise<object|null>}
+   */
+  async _badge(entry) {
+    if ( !difficultyEnabled() ) return null;
+    try {
+      return badgeOf(await assessEncounter(encounterOf(entry)));
+    } catch(err) {
+      console.warn(`${MODULE_ID} | The difficulty could not be worked out`, err);
+      return null;
+    }
+  }
+
+  /**
+   * Open the calculation of an encounter. The sample window overrides this.
+   * @param {string} uuid
+   */
+  _openDifficulty(uuid) {
+    return openDifficulty(uuid);
   }
 
   /**
@@ -272,6 +299,11 @@ export class EncountersApp extends HandlebarsApplicationMixin(ApplicationV2) {
   static async #onLoot(event, target) {
     const entry = await EncountersApp.#entry(target);
     if ( entry ) await rollLoot(entry);
+  }
+
+  /** @this {EncountersApp} */
+  static async #onDifficulty(event, target) {
+    await this._openDifficulty(target.closest("[data-uuid]")?.dataset.uuid);
   }
 
   /** @this {EncountersApp} */

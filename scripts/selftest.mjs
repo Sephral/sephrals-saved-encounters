@@ -4,6 +4,8 @@
  */
 
 import {MODULE_ID, TESTED_VERSIONS, esc, t} from "./config.mjs";
+import {difficultySupported, rulesetOf} from "./difficulty.mjs";
+import {assess} from "./difficulty-math.mjs";
 import {buildEncounter, planPlacement, planPoints, resolveCounts, turnPlan} from "./encounter-data.mjs";
 import {positionsFor} from "./placement.mjs";
 import {encounterOf, worldEncounters} from "./store.mjs";
@@ -29,6 +31,24 @@ async function planWorks() {
   const turns = (cells(turned) !== cells(plan)) && (cells(turnPlan(encounter, turned, -1)) === cells(plan));
   return (counts[encounter.groups[0].key] === 3) && (plan.length === 3) && points.every(p => Number.isFinite(p.x))
     && turns;
+}
+
+/**
+ * Does the difficulty find what it reads from the system: the party, the XP tables of D&D 5e, and a made-up sum.
+ * @returns {boolean}
+ */
+function difficultyWorks() {
+  const system = game.system.id;
+  const partyOk = ("party" in (game.actors ?? {})) || (typeof game.actors?.party !== "undefined");
+  let tables = true;
+  if ( system === "dnd5e" ) {
+    const table = CONFIG.DND5E?.ENCOUNTER_DIFFICULTY;
+    tables = Array.isArray(table) && (table.length >= 21) && Array.isArray(CONFIG.DND5E?.CR_EXP_LEVELS);
+  }
+  const ruleset = rulesetOf();
+  const result = assess({ruleset, party: {level: 3, size: 4}, groups: [{key: "a", name: "A", xp: 50, level: 3,
+    count: {min: 1, avg: 1, max: 1}}]});
+  return partyOk && tables && !!result.level;
 }
 
 /**
@@ -60,6 +80,7 @@ async function checkAll() {
   const missing = keys.filter(key => !game.i18n.has(key));
   check(!missing.length, "SSE.SELFTEST.Texts", {keys: missing.join(", ")});
   check(await planWorks().catch(() => false), "SSE.SELFTEST.Plan");
+  if ( difficultySupported() ) check(difficultyWorks(), "SSE.SELFTEST.Difficulty");
   if ( canvas?.ready && canvas.scene ) {
     let ok = false;
     try {

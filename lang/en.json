@@ -27,6 +27,25 @@
       "pinShowsName": {
         "name": "Name on the map pin",
         "hint": "A map pin shows the name of its encounter below the icon. Players never see encounter pins."
+      },
+      "showDifficulty": {
+        "name": "Show difficulty",
+        "hint": "Shows the difficulty and XP of an encounter as a badge in the encounters window, in the editor and while you place a group. Switch it off if you would rather not see it, for example when you share your screen. Only GMs see it, and only in D&D 5e and Pathfinder 2e."
+      },
+      "difficultyRules": {
+        "name": "Encounter rules (D&D)",
+        "hint": "Which rules rate the difficulty. Automatic follows the rules version of the world. 2024 compares the XP with the budget per level, 2014 uses the thresholds and the multiplier for the number of monsters.",
+        "auto": "Automatic",
+        "2024": "2024 rules (XP budget)",
+        "2014": "2014 rules (thresholds and multiplier)"
+      },
+      "partyLevel": {
+        "name": "Party level for the difficulty",
+        "hint": "0 takes the level from the party or from the player characters. Any other number is used instead."
+      },
+      "partySize": {
+        "name": "Party size for the difficulty",
+        "hint": "0 counts the members of the party or the player characters. Any other number is used instead."
       }
     },
     "gear": "Settings",
@@ -169,7 +188,8 @@
       "Problems": "Saved Encounters: {problems} of {checks} checks failed.",
       "Passed": "Saved Encounters: all {checks} checks passed.",
       "Version": "Foundry {current}, verified with {tested}.",
-      "NewVersions": "Saved Encounters was verified with an older Foundry version ({versions}). Run the self test in the module settings to check it."
+      "NewVersions": "Saved Encounters was verified with an older Foundry version ({versions}). Run the self test in the module settings to check it.",
+      "Difficulty": "The system's encounter data was not found: the party, and the XP tables or levels the difficulty reads."
     },
     "DEBUG": {
       "Title": "Debug file",
@@ -196,7 +216,81 @@
       "previewTurns": "Hint after turning the group",
       "notes": "The bandits wait at the old mill. The wolves follow them.",
       "notes2": "When the first bandit falls, the rest run for the bridge.",
-      "lootTable": "Bandit loot"
+      "lootTable": "Bandit loot",
+      "partyName": "The Lantern Company",
+      "difficulty": "Difficulty window (2024 rules, count formula)",
+      "difficulty2014": "Difficulty window (2014 rules, multiplier)",
+      "difficultyPf2e": "Difficulty window (Pathfinder 2e, warning)",
+      "previewDifficulty": "Placement hint with difficulty"
+    },
+    "Difficulty": {
+      "title": "Encounter difficulty",
+      "titleNamed": "Difficulty: {name}",
+      "badge": "{level} · {xp} XP",
+      "xpOnly": "{xp} XP",
+      "Level": {
+        "trivial": "Trivial",
+        "easy": "Easy",
+        "low": "Low",
+        "medium": "Medium",
+        "moderate": "Moderate",
+        "hard": "Hard",
+        "high": "High",
+        "severe": "Severe",
+        "deadly": "Deadly",
+        "extreme": "Extreme",
+        "over": "Over budget"
+      },
+      "lowEnd": "Low end",
+      "average": "Average",
+      "highEnd": "High end",
+      "clickHint": "Click for the calculation",
+      "rangeText": "{low} up to {high}, depending on the roll",
+      "countRange": "{min} to {max} (avg {avg})",
+      "empty": "There is nothing to rate here. Difficulty needs monsters with a challenge rating (D&D 5e) or a level (Pathfinder 2e).",
+      "rules": "Rules",
+      "rulesAuto": "Automatic",
+      "rules2024": "2024 rules",
+      "rules2014": "2014 rules",
+      "rulesPf2e": "Pathfinder 2e rules",
+      "party": "Party",
+      "partyLevel": "Party level",
+      "partySize": "Party size",
+      "auto": "Automatic",
+      "creatures": "Creatures",
+      "count": "Count",
+      "xpEach": "XP each",
+      "subtotal": "XP together",
+      "outcomes": "Result",
+      "monsters": "Monsters",
+      "totalXp": "XP",
+      "multiplier": "Multiplier",
+      "adjusted": "Adjusted XP",
+      "difficulty": "Difficulty",
+      "thresholds": "Thresholds of the party",
+      "close": "Close",
+      "sourceParty": "Party {name}: {size} characters, level {level}.",
+      "sourcePlayers": "No party actor, so the {size} player characters count, level {level}.",
+      "sourceSet": "Set by hand: {size} characters, level {level}.",
+      "sourceNone": "No party found.",
+      "cr": "CR {cr}",
+      "level": "Level {level}",
+      "hazardSimple": "Simple hazard, level {level}",
+      "hazardComplex": "Complex hazard, level {level}",
+      "note": {
+        "tooWeak": "More than 4 levels below the party, no XP",
+        "tooStrong": "More than 4 levels above the party"
+      },
+      "warn": {
+        "unknown": "{name}: the actor was not found, it counts as 0 XP.",
+        "noCr": "{name} has no challenge rating and counts as 0 XP.",
+        "noLevel": "{name} has no level and counts as 0 XP.",
+        "noParty": "No party found. Enter the party level and size below and the difficulty shows.",
+        "tooStrong": "{name} (level {level}) is more than 4 levels above the party (level {party}). Pathfinder 2e has no XP for that, it counts as 160 XP and the encounter as over budget."
+      },
+      "how2024": "The XP of all creatures against the XP budget of the party. The encounter counts as the lowest budget it fits in.",
+      "how2014": "The XP of all monsters times the multiplier for their number, against the thresholds of the party. The highest threshold reached counts.",
+      "howPf2e": "The XP of each creature by its level against the party level, against the budget for the party size. The encounter counts as the lowest budget it fits in."
     }
   }
 }

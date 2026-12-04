@@ -6,6 +6,7 @@
 
 import {MODULE_ID, PIN_ICON, hasLevels, setting, t} from "./config.mjs";
 import {resolveActors} from "./actors.mjs";
+import {placementBadge} from "./difficulty.mjs";
 import {arrangePoints, limitLinked, normalTurns, planBounds, planPlacement, planPoints, resolveCounts, scaleCounts,
   turnPlan} from "./encounter-data.mjs";
 import {PlacementPreview} from "./preview.mjs";
@@ -223,7 +224,15 @@ export async function placeEncounter(ref, {combat = false, center = null, scene 
           scaleX: data.texture?.scaleX, scaleY: data.texture?.scaleY};
       });
     const label = t(combat ? "SSE.Preview.placeFight" : "SSE.Preview.place", {name: entry.name, count: plan.length});
-    const choice = await new PlacementPreview({layout, label, turns}).choose();
+    // The counts that were rolled and placed, so the hint tells the difficulty of exactly this group
+    const placedCounts = {};
+    for ( const p of plan ) {
+      const key = encounter.tokens[p.index].group;
+      placedCounts[key] = (placedCounts[key] ?? 0) + 1;
+    }
+    const difficulty = await placementBadge({...encounter, groups: encounter.groups.filter(g => g.key in placedCounts)},
+      placedCounts);
+    const choice = await new PlacementPreview({layout, label, turns, difficulty}).choose();
     if ( !choice ) return [];
     center = choice.center;
     snap = choice.snap;

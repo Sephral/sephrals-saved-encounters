@@ -24,7 +24,14 @@
           {{#if more}}<span class="sse-more">+{{more}}</span>{{/if}}
         </div>
         <div class="sse-main">
-          <div class="sse-name">{{name}}</div>
+          <div class="sse-nameline">
+            <span class="sse-name">{{name}}</span>
+            {{#if difficulty}}
+            <button type="button" class="sse-diff sse-tier-{{difficulty.tier}}" data-action="difficulty"
+              data-tooltip="{{difficulty.tooltip}}"><i class="fa-solid fa-scale-balanced" inert></i>
+              <span class="sse-diff-text">{{difficulty.text}}</span></button>
+            {{/if}}
+          </div>
           <div class="sse-summary">{{summary}}</div>
           {{#if meta.length}}
           <div class="sse-meta">

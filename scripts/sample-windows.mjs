@@ -3,11 +3,12 @@
 // translators and testers see every text in its place without saving an encounter first. Nothing here writes: no
 // journal entry, token, pin or fight is made, no setting is changed, the map is not touched, no usage counter counts.
 import {MODULE_ID, esc, t} from "./config.mjs";
+import {DifficultyApp, assessEncounter, badgeOf} from "./difficulty.mjs";
 import {pageHtml} from "./encounter-data.mjs";
 import {EncounterEditor, NEW_FOLDER} from "./editor-app.mjs";
 import {EncountersApp} from "./encounters-app.mjs";
 import {hintHtml, showFacing} from "./preview.mjs";
-import {SAMPLE_LOOT, sampleEncounter, sampleEncounterList} from "./sample-data.mjs";
+import {SAMPLE_LOOT, sampleEncounter, sampleEncounterList, sampleInfoOf, samplePartyInfo} from "./sample-data.mjs";
 import {pageLabels} from "./store.mjs";
 import {blockedForm, closeSample, markSample, openSampleDialog, openSampleHtml, sampleActions, sampleCast, sampleId,
   sampleText} from "./samples.mjs";
@@ -38,10 +39,33 @@ function texts() {
 const castOf = () => sampleCast().filter(member => member.side === "foe");
 const list = () => sampleEncounterList(castOf(), texts());
 
+/**
+ * The made-up difficulty of an encounter: a party of four at level 3, made-up monsters, whatever system this world runs.
+ * @param {object} encounter
+ * @param {"dnd2024"|"dnd2014"|"pf2e"} [ruleset]
+ * @param {object} [options]   Passed on to the assessment
+ * @returns {Promise<object>}
+ */
+function sampleAssessment(encounter, ruleset = "dnd2024", options = {}) {
+  const kind = ruleset === "pf2e" ? "level" : "cr";
+  return assessEncounter(encounter, {ruleset, party: samplePartyInfo(t("SSE.Sample.partyName")),
+    infoOf: group => sampleInfoOf(group, kind), ...options});
+}
+
+/** The made-up calculation window. */
+async function openDifficultySample(key, encounter, ruleset, name) {
+  await closeSample(sampleId(MODULE_ID, key));
+  const app = new DifficultyApp({id: sampleId(MODULE_ID, key), source: () => encounter, name, sample: true,
+    assessor: () => sampleAssessment(encounter, ruleset)});
+  markSample(app);
+  await app.render({force: true});
+  return app;
+}
+
 /** The encounters window over the made-up list. Its buttons do nothing, search and folders work. */
 class SampleEncountersApp extends EncountersApp {
   constructor({empty = false, key, ...options} = {}) {
-    super({id: sampleId(MODULE_ID, key), actions: sampleActions(EncountersApp, []), ...options});
+    super({id: sampleId(MODULE_ID, key), actions: sampleActions(EncountersApp, ["difficulty"]), ...options});
     this.sampleEmpty = empty;
     markSample(this);
   }
@@ -51,6 +75,17 @@ class SampleEncountersApp extends EncountersApp {
     const {root, mill} = sampleFolders();
     const folders = {root, mill, none: null};
     return {root, entries: this.sampleEmpty ? [] : list().map(entry => ({...entry, folder: folders[entry.folder ?? "none"]}))};
+  }
+
+  /** @override */
+  async _badge(entry) {
+    return badgeOf(await sampleAssessment(entry.encounter));
+  }
+
+  /** @override */
+  async _openDifficulty(uuid) {
+    const entry = list().find(item => item.uuid === uuid);
+    if ( entry ) return openDifficultySample("difficulty-row", entry.encounter, "dnd2024", entry.name);
   }
 
   /** @override */
@@ -80,7 +115,7 @@ class SampleEditor extends EncounterEditor {
   constructor({key, ledger = false, newFolder = false, hasChanges = false, draft, name = "", folderId = null,
     editing = false, ...options}) {
     super({id: sampleId(MODULE_ID, key), draft, hasChanges, actions: sampleActions(EncounterEditor, ["removeGroup", "clearLoot",
-      "cancel"]), form: {handler: blockedForm, submitOnChange: false, closeOnSubmit: false}, ...options});
+      "cancel", "difficulty"]), form: {handler: blockedForm, submitOnChange: false, closeOnSubmit: false}, ...options});
     this.sampleLedger = ledger;
     this.sampleEditing = editing;
     this.inputs.name = name;
@@ -96,6 +131,16 @@ class SampleEditor extends EncounterEditor {
   /** @override */
   _folders() {
     return sampleFolders().list;
+  }
+
+  /** @override */
+  async _badge() {
+    return this.encounter.groups.length ? badgeOf(await sampleAssessment(this.encounter)) : null;
+  }
+
+  /** @override */
+  _openDifficulty() {
+    return openDifficultySample("difficulty-editor", this.encounter, "dnd2024", this.inputs.name);
   }
 
   /** @override */
@@ -132,11 +177,11 @@ async function openList(key, options = {}) {
 }
 
 /** One preview hint, as the module draws it over the map, in a window. */
-function hintElement(label, {pin = false, turns = 0} = {}) {
+function hintElement(label, {pin = false, turns = 0, difficulty = null} = {}) {
   const hint = document.createElement("div");
   hint.className = "sse-preview-hint";
   hint.style.cssText = "position:static;transform:none;margin:0 0 8px;max-width:none;";
-  hint.innerHTML = hintHtml(label, pin);
+  hint.innerHTML = hintHtml(label, pin, difficulty);
   showFacing(hint, turns);
   return hint;
 }
@@ -191,6 +236,25 @@ export function sampleWindows() {
     for ( const turns of [1, 2, 3] ) box.append(hintElement(t("SSE.Preview.place", {name: full().name, count: 5}), {turns}));
     return box;
   });
+
+  hint("preview-difficulty", t("SSE.Sample.previewDifficulty"), () => {
+    const box = document.createElement("div");
+    const element = hintElement(t("SSE.Preview.place", {name: full().name, count: 5}));
+    box.append(element);
+    sampleAssessment(full().encounter, "dnd2024", {counts: {g1: 3, g2: 2}}).then(result => {
+      const badge = badgeOf(result, {click: false});
+      element.innerHTML = hintHtml(t("SSE.Preview.place", {name: full().name, count: 5}), false, badge);
+    });
+    return box;
+  });
+
+  const diffTitle = t("SSE.Difficulty.title");
+  add("difficulty", title, `${diffTitle}: ${t("SSE.Sample.difficulty")}`, () => openDifficultySample("difficulty", full().encounter,
+    "dnd2024", full().name));
+  add("difficulty-2014", title, `${diffTitle}: ${t("SSE.Sample.difficulty2014")}`, () => openDifficultySample("difficulty-2014",
+    full().encounter, "dnd2014", full().name));
+  add("difficulty-pf2e", title, `${diffTitle}: ${t("SSE.Sample.difficultyPf2e")}`, () => openDifficultySample("difficulty-pf2e",
+    bridge().encounter, "pf2e", bridge().name));
 
   add("delete-confirm", questions, t("SSE.Window.deleteTitle"), () => openSampleDialog({moduleId: MODULE_ID, id: "delete-confirm",
     title: t("SSE.Window.deleteTitle"), width: 420,

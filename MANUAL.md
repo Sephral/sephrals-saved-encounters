@@ -87,6 +87,21 @@ Each encounter is a journal entry that only GMs can see. Its first page lists th
 
 Because encounters are journal entries, you can move them into a journal compendium and use them in another world, or ship them in an adventure. An encounter opened from a compendium can be placed directly from its journal menu. To pin or edit it, import it into the world first.
 
+## Difficulty and XP budget
+
+In D&D 5e and Pathfinder 2e an encounter shows how hard it is for your party, as a badge such as *Moderate · 625 XP* with a color per level (grey trivial, green low or easy, yellow moderate or medium, orange high, hard or severe, red extreme or deadly, purple over the budget). The badge is in the encounters window, in the save window, and in the hint while you place a group. In the hint it rates exactly the group that was rolled. Hover the badge for the low end, the average and the high end, click it for the whole calculation: party, XP of every creature, count, thresholds, and the multiplier of the 2014 rules. Other systems show nothing. Only GMs see it, and it can be switched off with *Show difficulty* (see Settings).
+
+**The party.** D&D uses the player characters of the primary party (the party group actor marked in D&D 5e), else the player characters owned by players who are not GMs. Pathfinder 2e uses the characters of its party actor, else the player characters. Level is the average of their levels, rounded. In the calculation window you can type a level and a size that win over what was found (empty means automatic). They are the settings *Party level for the difficulty* and *Party size for the difficulty*. Without any party the badge shows only the XP and the window asks for level and size.
+
+**D&D rules.** The XP of a creature is the one the system shows on the monster, from its challenge rating. The rules follow the setting *Encounter rules (D&D)*: automatic takes the rules version of the world.
+
+* 2024: the XP of all creatures against the XP budget per character level (Low, Moderate, High), times the party size. The encounter counts as the lowest budget it fits in, more than High is *Over budget*. The table is the one D&D 5e ships.
+* 2014: the thresholds Easy, Medium, Hard and Deadly per level, times the party size. The XP of all monsters is multiplied by 1, 1.5, 2, 2.5, 3 or 4 for 1, 2, 3 to 6, 7 to 10, 11 to 14 or 15 and more monsters. A party of fewer than 3 takes the next higher multiplier, a party of 6 or more the next lower. The highest threshold the adjusted XP reaches counts, below Easy is Trivial. The badge shows the plain XP, the window shows the multiplier and the adjusted XP.
+
+**Pathfinder 2e rules.** A creature gives XP by its level minus the party level: 10, 15, 20, 30, 40, 60, 80, 120 and 160 for minus 4 up to plus 4. Lower than minus 4 gives no XP. Higher than plus 4 has no XP in the rules: it counts as 160, the window warns and the encounter counts as over budget. A simple hazard is worth a fifth of a creature of its level, a complex hazard as much as a creature. The budget for 4 characters is Trivial 40, Low 60, Moderate 80, Severe 120 and Extreme 160. Each character more or fewer changes it by 10, 15, 20, 30 and 40. The encounter counts as the lowest budget it fits in.
+
+**Count formulas.** A group with a formula such as `1d4+1` is rated at the average (3.5 creatures), and at the lowest and the highest count the formula can roll. Dice, numbers, brackets, plus, minus, times, divide and keep or drop dice (`4d6kh3`) are read, anything else keeps the saved count. When the lowest and highest end differ in difficulty, the tooltip, the range line in the save window and the calculation window show it. A group of a unique character counts once. Monsters whose actor cannot be found, or that have no challenge rating or level, are listed with a warning and count as 0 XP.
+
 ## Settings
 
 | Setting | Scope | Does |
@@ -96,6 +111,10 @@ Because encounters are journal entries, you can move them into a journal compend
 | Place hidden | This device | Placed monsters start hidden |
 | The heroes join the fight | This device | Place and fight adds the visible player character tokens |
 | Name on the map pin | World | The pin shows the encounter's name |
+| Show difficulty | This device | The difficulty badge in the encounters window, the save window and the placement hint (default on, GMs only, D&D 5e and Pathfinder 2e) |
+| Encounter rules (D&D) | World | Automatic, 2024 rules (XP budget) or 2014 rules (thresholds and multiplier), D&D 5e only |
+| Party level for the difficulty | World | 0 takes the level from the party, any other number is used instead |
+| Party size for the difficulty | World | 0 counts the party members, any other number is used instead |
 | Open encounters | GM | Opens the encounters window |
 | Run self test | GM | See below |
 | Save debug file | GM | See below |
@@ -106,7 +125,7 @@ Two keys have no default, set them in Foundry's key settings under Saved Encount
 
 ## Self test
 
-*Run self test* in the module settings checks what placing needs in Foundry: grid snapping, the conversion between screen and map, initiative, compendium import, dialogs, drag and drop, the storage, every saved encounter, and a test placement on the viewed scene. The result comes as a notification and a chat message only you see, with the Foundry version the module was verified with. After a Foundry update you get a one time notice to run it.
+*Run self test* in the module settings checks what placing needs in Foundry: grid snapping, the conversion between screen and map, initiative, compendium import, dialogs, drag and drop, the storage, every saved encounter, and a test placement on the viewed scene, and in D&D 5e and Pathfinder 2e that the party and the XP tables the difficulty reads are there. The result comes as a notification and a chat message only you see, with the Foundry version the module was verified with. After a Foundry update you get a one time notice to run it.
 
 ## Debug file
 
@@ -125,6 +144,7 @@ The first button in the module settings, *Sephral’s Modules* (GMs only), opens
 * The last placement of each encounter (scene, spot, tokens, counts and facing) is kept in a hidden world setting, so *Place again* and *Remove* work after a reload.
 * The remembered facing of an encounter is the flag `turns` on its journal entry: quarter turns to the right, 0 to 3.
 * Map pins are journal notes on their scene.
+* The difficulty is never stored: it is worked out from the encounter and the actors whenever it is shown. Only the party override and the rules choice are settings.
 
 ## Macro API
 
@@ -146,9 +166,11 @@ The first button in the module settings, *Sephral’s Modules* (GMs only), opens
 | `removePlaced(entry)` | Removes the tokens of the last placement |
 | `placeAgain(entry)` | Removes them and places the encounter again at the same spot |
 | `lastPlacement(uuid)` | The scene, spot, tokens and counts of the last placement, or `null` |
+| `difficulty(entry, options)` | The difficulty of an encounter (journal entry, UUID or encounter data): XP and level at the lowest, the average and the highest count (`scenarios.low`, `.avg`, `.high`), the creature rows, the thresholds, the party used (`partyInfo`) and warnings. Options: `counts` (fixed counts per group key), `ruleset` (`dnd2024`, `dnd2014` or `pf2e`), `party` (`{level, size}`). Resolves to `null` in other systems |
+| `openDifficulty(entry)` | Opens the calculation window of an encounter (GM) |
 | `rollLoot(entry)` | Rolls the loot table of an encounter |
 | `cancel()` | Stops a running placement |
-| `samples()` | The list of sample windows (the encounters window, the editor, the journal page, the placement hints, the delete question) filled with made-up encounters; each entry has `id`, `label` and `open()`. Nothing is saved, no token, pin or fight is made and the map stays as it is. The translator of Sephral’s modules uses it |
+| `samples()` | The list of sample windows (the encounters window, the editor, the journal page, the placement hints, the difficulty windows, the delete question) filled with made-up encounters; each entry has `id`, `label` and `open()`. Nothing is saved, no token, pin or fight is made and the map stays as it is. The translator of Sephral’s modules uses it |
 | `runSelfTest()` | Runs the self test (GM) |
 | `saveDebugFile()` | Saves the debug file (GM) |
 

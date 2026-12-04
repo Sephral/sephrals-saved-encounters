@@ -20,6 +20,14 @@
 
   <section class="sse-section" data-drop="actors">
     <h3>{{text.monsters}}</h3>
+    {{#if difficulty}}
+    <div class="sse-diff-line">
+      <button type="button" class="sse-diff sse-tier-{{difficulty.tier}}" data-action="difficulty"
+        data-tooltip="{{difficulty.tooltip}}"><i class="fa-solid fa-scale-balanced" inert></i>
+        <span class="sse-diff-text">{{difficulty.text}}</span></button>
+      <span class="sse-diff-range">{{difficulty.range}}</span>
+    </div>
+    {{/if}}
     {{#if empty}}
     <p class="sse-hint">{{text.empty}}</p>
     {{else}}

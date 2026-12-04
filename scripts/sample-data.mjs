@@ -3,7 +3,36 @@
  * the builders run without Foundry. Nothing here is saved anywhere.
  */
 
+import {crXp} from "./difficulty-math.mjs";
 import {normalizeEncounter} from "./encounter-data.mjs";
+
+/** The challenge rating of the made-up monsters, by cast id. */
+const SAMPLE_CR = {bandit1: 1, bandit2: 1, wolf: 0.25, troll: 5};
+
+/** The Pathfinder 2e levels of the made-up monsters, by cast id. */
+const SAMPLE_LEVEL = {bandit1: 1, bandit2: 1, wolf: 1, troll: 9};
+
+/**
+ * What the difficulty reads from the actor of a made-up group: no actor is looked up.
+ * @param {{actorUuid: string}} group
+ * @param {"cr"|"level"} [kind="cr"]
+ * @returns {Promise<object>}
+ */
+export async function sampleInfoOf(group, kind = "cr") {
+  const id = String(group.actorUuid ?? "").replace("Actor.sample-", "");
+  if ( kind === "level" ) return {kind: "creature", level: SAMPLE_LEVEL[id] ?? 1};
+  const cr = SAMPLE_CR[id] ?? 0.25;
+  return {kind: "creature", cr, xp: crXp(cr)};
+}
+
+/**
+ * The party of the made-up difficulty: four characters of level 3.
+ * @param {string} name   The name of the party
+ * @returns {object}
+ */
+export function samplePartyInfo(name) {
+  return {level: 3, size: 4, source: "party", name, autoLevel: 3, autoSize: 4, levelSet: false, sizeSet: false};
+}
 
 /** The id the sample loot table has: the sample windows show its name, nothing looks it up. */
 export const SAMPLE_LOOT = "RollTable.sample-loot";

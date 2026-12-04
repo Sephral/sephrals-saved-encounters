@@ -5,6 +5,7 @@
 
 import {MODULE_ID, TEMPLATES, addSettingsGear, imageOr, setting, t} from "./config.mjs";
 import {actorRef, actorRefOfToken, prototypeData} from "./actors.mjs";
+import {applyBadge, assessEncounter, badgeOf, difficultyEnabled, openDifficulty} from "./difficulty.mjs";
 import {addActorToken, buildEncounter, groupSummary, looksLikeFormula, normalizeEncounter,
   removeGroup} from "./encounter-data.mjs";
 import {createEncounter, createEncounterFolder, encounterFolders, encounterOf, encounterRoot,
@@ -46,6 +47,7 @@ export class EncounterEditor extends HandlebarsApplicationMixin(ApplicationV2) {
     form: {handler: EncounterEditor.#onSubmit, submitOnChange: false, closeOnSubmit: false},
     actions: {
       removeGroup: EncounterEditor.#onRemoveGroup,
+      difficulty: EncounterEditor.#onDifficulty,
       clearLoot: EncounterEditor.#onClearLoot,
       cancel: EncounterEditor.#onCancel
     }
@@ -82,6 +84,7 @@ export class EncounterEditor extends HandlebarsApplicationMixin(ApplicationV2) {
       rootName: root?.name ?? t("SSE.Folder.root"),
       groups,
       empty: !groups.length,
+      difficulty: await this._badge(),
       loot: table ? {name: table.name, img: imageOr(table.img)} : null,
       ledgerActive: this._ledgerActive(),
       notes: this.encounter.notes,
@@ -94,6 +97,7 @@ export class EncounterEditor extends HandlebarsApplicationMixin(ApplicationV2) {
         folder: t("SSE.Editor.folder"),
         newFolder: t("SSE.Editor.newFolder"),
         monsters: t("SSE.Editor.monsters"),
+        difficulty: t("SSE.Difficulty.difficulty"),
         formula: t("SSE.Editor.formula"),
         formulaHint: t("SSE.Editor.formulaHint"),
         unique: t("SSE.Editor.unique"),
@@ -113,6 +117,21 @@ export class EncounterEditor extends HandlebarsApplicationMixin(ApplicationV2) {
         cancel: t("SSE.Editor.cancel")
       }
     };
+  }
+
+  /**
+   * The difficulty badge of the encounter as it stands in the window, with the count formulas typed so far, or null
+   * when difficulty is off or the system has no known rules. The sample window overrides this.
+   * @returns {Promise<object|null>}
+   */
+  async _badge() {
+    if ( !difficultyEnabled() || !this.encounter?.groups?.length ) return null;
+    try {
+      return badgeOf(await assessEncounter(normalizeEncounter(this.encounter)));
+    } catch(err) {
+      console.warn(`${MODULE_ID} | The difficulty could not be worked out`, err);
+      return null;
+    }
   }
 
   /** The folders to choose from. The sample window overrides this. */
@@ -155,6 +174,7 @@ export class EncounterEditor extends HandlebarsApplicationMixin(ApplicationV2) {
         const group = this.encounter.groups.find(g => g.key === input.dataset.formula);
         if ( group ) group.formula = input.value.trim();
         input.classList.toggle("sse-invalid", !looksLikeFormula(input.value));
+        this.#showDifficulty();
       });
     }
     for ( const zone of form.querySelectorAll("[data-drop]") ) {
@@ -168,6 +188,16 @@ export class EncounterEditor extends HandlebarsApplicationMixin(ApplicationV2) {
         this.#onDrop(event, zone.dataset.drop);
       });
     }
+  }
+
+  /** Show the difficulty of the formulas typed so far, without drawing the window again. */
+  async #showDifficulty() {
+    const button = this.element?.querySelector("[data-action=difficulty]");
+    if ( !button ) return;
+    const badge = await this._badge();
+    applyBadge(button, badge);
+    const range = this.element.querySelector(".sse-diff-range");
+    if ( range ) range.textContent = badge?.range ?? "";
   }
 
   /**
@@ -202,6 +232,16 @@ export class EncounterEditor extends HandlebarsApplicationMixin(ApplicationV2) {
     if ( !key ) return;
     this.encounter = removeGroup(this.encounter, key);
     this.render();
+  }
+
+  /** @this {EncounterEditor} */
+  static #onDifficulty() {
+    return this._openDifficulty();
+  }
+
+  /** The calculation of the encounter as it stands here. The sample window overrides this. */
+  _openDifficulty() {
+    return openDifficulty(() => normalizeEncounter(this.encounter), {name: this.inputs.name || this.entry?.name || ""});
   }
 
   /** @this {EncounterEditor} */

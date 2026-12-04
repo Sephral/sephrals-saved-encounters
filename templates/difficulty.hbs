@@ -1,0 +1,84 @@
+<div class="sse-shell sse-diff-shell">
+  {{#if empty}}
+  <p class="sse-empty"><i class="fa-solid fa-scale-balanced" inert></i> {{text.empty}}</p>
+  {{else}}
+  <div class="sse-diff-body">
+    <div class="sse-diff-top">
+      <span class="sse-diff sse-diff-static sse-tier-{{badge.tier}}"><span class="sse-diff-text">{{badge.text}}</span></span>
+      {{#if showRange}}<span class="sse-diff-range">{{badge.range}}</span>{{/if}}
+    </div>
+    <p class="sse-hint">{{ruleName}}. {{budgetHint}}</p>
+
+    {{#if warnings.length}}
+    <ul class="sse-diff-warnings">
+      {{#each warnings}}<li><i class="fa-solid fa-triangle-exclamation" inert></i> {{this}}</li>{{/each}}
+    </ul>
+    {{/if}}
+
+    <section class="sse-section">
+      <h3>{{text.party}}</h3>
+      <p class="sse-diff-party">{{partyText}}</p>
+      <div class="sse-diff-inputs">
+        <label class="sse-field"><span>{{text.level}}</span>
+          <input type="number" name="level" min="0" max="30" step="1" value="{{party.level}}"
+            placeholder="{{text.auto}} ({{party.autoLevel}})" {{#if sample}}disabled{{/if}}></label>
+        <label class="sse-field"><span>{{text.size}}</span>
+          <input type="number" name="size" min="0" max="20" step="1" value="{{party.size}}"
+            placeholder="{{text.auto}} ({{party.autoSize}})" {{#if sample}}disabled{{/if}}></label>
+        {{#if isDnd}}
+        <label class="sse-field"><span>{{text.rules}}</span>
+          <select name="rules" {{#if sample}}disabled{{/if}}>
+            <option value="auto" {{#if (eq ruleChoice "auto")}}selected{{/if}}>{{text.rulesAuto}}</option>
+            <option value="2024" {{#if (eq ruleChoice "2024")}}selected{{/if}}>{{text.rules2024}}</option>
+            <option value="2014" {{#if (eq ruleChoice "2014")}}selected{{/if}}>{{text.rules2014}}</option>
+          </select></label>
+        {{/if}}
+      </div>
+    </section>
+
+    <section class="sse-section">
+      <h3>{{text.creatures}}</h3>
+      <table class="sse-diff-table">
+        <thead><tr><th></th><th>{{text.count}}</th><th>{{text.xpEach}}</th><th>{{text.subtotal}}</th></tr></thead>
+        <tbody>
+          {{#each rows}}
+          <tr class="{{#if unknown}}sse-diff-unknown{{/if}}">
+            <td><b>{{name}}</b>{{#if detail}} <small>{{detail}}</small>{{/if}}{{#if note}}<br><small class="sse-diff-note">{{note}}</small>{{/if}}</td>
+            <td>{{count}}</td><td>{{perCreature}}</td><td>{{subtotal}}</td>
+          </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="sse-section">
+      <h3>{{text.outcomes}}</h3>
+      <table class="sse-diff-table sse-diff-outcomes">
+        <thead><tr><th></th><th>{{text.monsters}}</th><th>{{text.totalXp}}</th>{{#if multiplier}}<th>{{text.multiplier}}</th><th>{{text.adjusted}}</th>{{/if}}<th>{{text.difficulty}}</th></tr></thead>
+        <tbody>
+          {{#each scenarios}}
+          <tr class="{{#if mark}}sse-diff-mark{{/if}}">
+            <td>{{label}}</td><td>{{count}}</td><td>{{xp}}</td>{{#if showMultiplier}}<td>×{{multiplier}}</td><td>{{adjusted}}</td>{{/if}}
+            <td><span class="sse-diff sse-diff-static sse-tier-{{tier}}"><span class="sse-diff-text">{{level}}</span></span></td>
+          </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </section>
+
+    {{#if thresholds.length}}
+    <section class="sse-section">
+      <h3>{{text.thresholds}}</h3>
+      <ul class="sse-diff-thresholds">
+        {{#each thresholds}}
+        <li class="{{#if current}}sse-diff-mark{{/if}}"><span class="sse-diff sse-diff-static sse-tier-{{tier}}"><span class="sse-diff-text">{{label}}</span></span> {{value}} XP</li>
+        {{/each}}
+      </ul>
+    </section>
+    {{/if}}
+  </div>
+  <footer class="sse-footer">
+    <button type="button" data-action="close">{{text.close}}</button>
+  </footer>
+  {{/if}}
+</div>

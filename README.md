@@ -17,6 +17,7 @@
 * **Unique villains stay unique:** a named boss linked to his actor stands on a scene only once. Place the encounter again and he is left out with a short notice, while his goblins still come.
 * **Straight from the compendium:** drop monsters from the sidebar or a compendium into an encounter. They are imported once when you first place them.
 * **Place and fight:** one button sets the monsters down, adds them and the heroes on the scene to the combat and rolls initiative for the monsters.
+* **Know how hard it is:** a badge such as Moderate with the XP, worked out for your party in D&D 5e and Pathfinder 2e, also for counts that roll. Switch it off if you do not want it.
 * **Pins on the map:** mark where an encounter waits. Alt and a double click on the pin and the monsters appear right there.
 * **Run it again:** remove the placed monsters or set it up fresh at the same spot.
 * **Loot included:** link a roll table to an encounter and roll it after the fight, into Sephral’s Loot Ledger when you use it.

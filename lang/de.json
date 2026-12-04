@@ -27,6 +27,25 @@
       "pinShowsName": {
         "name": "Name am Positionsmarker",
         "hint": "Ein Positionsmarker zeigt den Namen seiner Begegnung unter dem Symbol. Spieler sehen Positionsmarker von Begegnungen nie."
+      },
+      "showDifficulty": {
+        "name": "Schwierigkeit anzeigen",
+        "hint": "Zeigt Schwierigkeit und XP einer Begegnung als Plakette im Begegnungsfenster, im Editor und beim Platzieren einer Gruppe. Schalte es aus, wenn du es nicht sehen willst, zum Beispiel beim Teilen deines Bildschirms. Nur Spielleiter sehen es, und nur in D&D 5e und Pathfinder 2e."
+      },
+      "difficultyRules": {
+        "name": "Begegnungsregeln (D&D)",
+        "hint": "Nach welchen Regeln die Schwierigkeit bewertet wird. Automatisch folgt der Regelversion der Welt. 2024 vergleicht die XP mit dem Budget pro Stufe, 2014 nutzt die Schwellen und den Multiplikator für die Zahl der Monster.",
+        "auto": "Automatisch",
+        "2024": "Regeln von 2024 (XP-Budget)",
+        "2014": "Regeln von 2014 (Schwellen und Multiplikator)"
+      },
+      "partyLevel": {
+        "name": "Gruppenstufe für die Schwierigkeit",
+        "hint": "0 nimmt die Stufe aus der Gruppe oder von den Spielercharakteren. Jede andere Zahl gilt stattdessen."
+      },
+      "partySize": {
+        "name": "Gruppengröße für die Schwierigkeit",
+        "hint": "0 zählt die Mitglieder der Gruppe oder die Spielercharaktere. Jede andere Zahl gilt stattdessen."
       }
     },
     "gear": "Einstellungen",
@@ -169,7 +188,8 @@
       "Problems": "Saved Encounters: {problems} von {checks} Prüfungen fehlgeschlagen.",
       "Passed": "Saved Encounters: alle {checks} Prüfungen bestanden.",
       "Version": "Foundry {current}, geprüft mit {tested}.",
-      "NewVersions": "Saved Encounters wurde mit einer älteren Foundry-Version geprüft ({versions}). Der Selbsttest in den Moduleinstellungen prüft es."
+      "NewVersions": "Saved Encounters wurde mit einer älteren Foundry-Version geprüft ({versions}). Der Selbsttest in den Moduleinstellungen prüft es.",
+      "Difficulty": "Die Begegnungsdaten des Systems wurden nicht gefunden: die Gruppe und die XP-Tabellen oder Stufen, die die Schwierigkeit liest."
     },
     "DEBUG": {
       "Title": "Debug-Datei",
@@ -196,7 +216,81 @@
       "previewTurns": "Hinweis nach dem Drehen der Gruppe",
       "notes": "Die Banditen warten an der alten Mühle. Die Wölfe folgen ihnen.",
       "notes2": "Fällt der erste Bandit, laufen die anderen zur Brücke.",
-      "lootTable": "Beute der Banditen"
+      "lootTable": "Beute der Banditen",
+      "partyName": "Die Laternengruppe",
+      "difficulty": "Schwierigkeitsfenster (Regeln 2024, Zahlenformel)",
+      "difficulty2014": "Schwierigkeitsfenster (Regeln 2014, Multiplikator)",
+      "difficultyPf2e": "Schwierigkeitsfenster (Pathfinder 2e, Warnung)",
+      "previewDifficulty": "Platzierungshinweis mit Schwierigkeit"
+    },
+    "Difficulty": {
+      "title": "Schwierigkeit der Begegnung",
+      "titleNamed": "Schwierigkeit: {name}",
+      "badge": "{level} · {xp} XP",
+      "xpOnly": "{xp} XP",
+      "Level": {
+        "trivial": "Trivial",
+        "easy": "Leicht",
+        "low": "Niedrig",
+        "medium": "Mittel",
+        "moderate": "Mittel",
+        "hard": "Schwer",
+        "high": "Hoch",
+        "severe": "Schwer",
+        "deadly": "Tödlich",
+        "extreme": "Extrem",
+        "over": "Über dem Budget"
+      },
+      "lowEnd": "Unteres Ende",
+      "average": "Durchschnitt",
+      "highEnd": "Oberes Ende",
+      "clickHint": "Klicke für die Rechnung",
+      "rangeText": "{low} bis {high}, je nach Wurf",
+      "countRange": "{min} bis {max} (Ø {avg})",
+      "empty": "Hier gibt es nichts zu bewerten. Die Schwierigkeit braucht Monster mit Herausforderungsgrad (D&D 5e) oder Stufe (Pathfinder 2e).",
+      "rules": "Regeln",
+      "rulesAuto": "Automatisch",
+      "rules2024": "Regeln von 2024",
+      "rules2014": "Regeln von 2014",
+      "rulesPf2e": "Regeln von Pathfinder 2e",
+      "party": "Gruppe",
+      "partyLevel": "Gruppenstufe",
+      "partySize": "Gruppengröße",
+      "auto": "Automatisch",
+      "creatures": "Kreaturen",
+      "count": "Anzahl",
+      "xpEach": "XP je Kreatur",
+      "subtotal": "XP zusammen",
+      "outcomes": "Ergebnis",
+      "monsters": "Monster",
+      "totalXp": "XP",
+      "multiplier": "Multiplikator",
+      "adjusted": "Angepasste XP",
+      "difficulty": "Schwierigkeit",
+      "thresholds": "Schwellen der Gruppe",
+      "close": "Schließen",
+      "sourceParty": "Gruppe {name}: {size} Charaktere, Stufe {level}.",
+      "sourcePlayers": "Keine Gruppe angelegt, deshalb zählen die {size} Spielercharaktere, Stufe {level}.",
+      "sourceSet": "Von Hand eingestellt: {size} Charaktere, Stufe {level}.",
+      "sourceNone": "Keine Gruppe gefunden.",
+      "cr": "HG {cr}",
+      "level": "Stufe {level}",
+      "hazardSimple": "Einfache Gefahr, Stufe {level}",
+      "hazardComplex": "Komplexe Gefahr, Stufe {level}",
+      "note": {
+        "tooWeak": "Mehr als 4 Stufen unter der Gruppe, keine XP",
+        "tooStrong": "Mehr als 4 Stufen über der Gruppe"
+      },
+      "warn": {
+        "unknown": "{name}: Der Akteur wurde nicht gefunden und zählt als 0 XP.",
+        "noCr": "{name} hat keinen Herausforderungsgrad und zählt als 0 XP.",
+        "noLevel": "{name} hat keine Stufe und zählt als 0 XP.",
+        "noParty": "Keine Gruppe gefunden. Trage unten Stufe und Größe der Gruppe ein, dann erscheint die Schwierigkeit.",
+        "tooStrong": "{name} (Stufe {level}) ist mehr als 4 Stufen stärker als die Gruppe (Stufe {party}). Pathfinder 2e hat dafür keine XP, es zählt als 160 XP und die Begegnung als über dem Budget."
+      },
+      "how2024": "Die XP aller Kreaturen gegen das XP-Budget der Gruppe. Die Begegnung zählt als das kleinste Budget, in das sie passt.",
+      "how2014": "Die XP aller Monster mal dem Multiplikator für ihre Zahl, gegen die Schwellen der Gruppe. Die höchste erreichte Schwelle zählt.",
+      "howPf2e": "Die XP jeder Kreatur nach ihrer Stufe gegen die Gruppenstufe, gegen das Budget für die Gruppengröße. Die Begegnung zählt als das kleinste Budget, in das sie passt."
     }
   }
 }

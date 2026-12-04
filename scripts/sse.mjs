@@ -1,6 +1,7 @@
 import {MODULE_ID, TESTED_VERSIONS, setting, t} from "./config.mjs";
 import {registerDebug} from "./debug.mjs";
 import {saveDebugFile} from "./debug-file.mjs";
+import {clearInfoCache, difficultyOf, openDifficulty, refreshDifficulty} from "./difficulty.mjs";
 import {registerHubModule} from "./hub.mjs";
 import {editEncounter, saveSelected} from "./editor-app.mjs";
 import {openEncounters, refreshEncounters} from "./encounters-app.mjs";
@@ -23,13 +24,17 @@ Hooks.once("init", () => {
     language: value => changeLanguage(value, refreshEncounters),
     redraw: refreshEncounters,
     placements: refreshEncounters,
+    difficulty: () => {
+      refreshEncounters();
+      refreshDifficulty();
+    },
     openEncounters
   });
   // Counted only on the active GM's client, like every Sephral module
   registerUsage(MODULE_ID, {
     features: ["encounterSaved", "encounterPlaced", "combatStarted", "pinPlaced", "placedAtPin", "placedAgain",
-      "tokensRemoved", "actorAdded", "lootRolled"],
-    settings: ["theme", "placeHidden", "combatAddPlayers", "pinShowsName"]
+      "tokensRemoved", "actorAdded", "lootRolled", "difficultyDetails"],
+    settings: ["theme", "placeHidden", "combatAddPlayers", "pinShowsName", "showDifficulty"]
   });
   registerKeys();
   registerDebug();
@@ -37,6 +42,13 @@ Hooks.once("init", () => {
   Hooks.on("renderJournalDirectory", onRenderJournalDirectory);
   Hooks.on("getHeaderControlsJournalEntrySheet", onJournalHeaderControls);
   Hooks.on("activateNote", onActivateNote);
+  // A changed monster (its level or rating) changes the difficulty of the encounters that hold it
+  for ( const event of ["createActor", "updateActor", "deleteActor"] ) {
+    Hooks.on(event, () => {
+      clearInfoCache();
+      refreshEncounters();
+    });
+  }
   for ( const event of ["createJournalEntry", "updateJournalEntry", "deleteJournalEntry", "createNote", "deleteNote",
     "deleteToken", "createFolder", "updateFolder", "deleteFolder", "canvasReady"] ) {
     Hooks.on(event, refreshEncounters);
@@ -73,6 +85,14 @@ Hooks.once("init", () => {
     placeAgain,
     /** The last placement of an encounter (by UUID), or null. */
     lastPlacement: placementOf,
+    /**
+     * The difficulty of an encounter (its JournalEntry, UUID or encounter data) against the party: XP at the lowest,
+     * the average and the highest count its formulas roll, the thresholds and the party used. Options: {counts,
+     * ruleset: "dnd2024"|"dnd2014"|"pf2e", party: {level, size}}. Resolves to null in systems without known rules.
+     */
+    difficulty: difficultyOf,
+    /** Open the window with the calculation of an encounter (GM). */
+    openDifficulty,
     /** Roll the loot table of an encounter, into the Loot Ledger when it is active. */
     rollLoot,
     /** Stop a running placement. */

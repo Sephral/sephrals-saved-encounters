@@ -534,3 +534,179 @@
   color: #ffb04a;
   font-weight: 600;
 }
+
+/* Difficulty and XP budget */
+.sse-nameline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.sse-app .sse-diff,
+.sse-preview-hint .sse-diff {
+  --sse-tier: #8c8279;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: auto;
+  height: 20px;
+  padding: 0 9px;
+  border: 1px solid var(--sse-tier);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--sse-tier) 18%, transparent);
+  color: var(--sse-ink);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.sse-preview-hint .sse-diff {
+  color: #fbeedd;
+}
+
+.sse-app button.sse-diff {
+  cursor: pointer;
+}
+
+.sse-app .sse-diff.sse-tier-0, .sse-preview-hint .sse-diff.sse-tier-0 { --sse-tier: #8c8279; }
+.sse-app .sse-diff.sse-tier-1, .sse-preview-hint .sse-diff.sse-tier-1 { --sse-tier: #4f9a55; }
+.sse-app .sse-diff.sse-tier-2, .sse-preview-hint .sse-diff.sse-tier-2 { --sse-tier: #c9a227; }
+.sse-app .sse-diff.sse-tier-3, .sse-preview-hint .sse-diff.sse-tier-3 { --sse-tier: #d9772b; }
+.sse-app .sse-diff.sse-tier-4, .sse-preview-hint .sse-diff.sse-tier-4 { --sse-tier: #c43d33; }
+.sse-app .sse-diff.sse-tier-5, .sse-preview-hint .sse-diff.sse-tier-5 { --sse-tier: #8e3aa8; }
+
+.sse-diff-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-bottom: 6px;
+}
+
+.sse-diff-range {
+  color: var(--sse-muted);
+  font-size: 11px;
+}
+
+.sse-preview-diff {
+  display: block;
+  margin: 2px 0;
+}
+
+.sse-diff-shell {
+  min-height: 0;
+}
+
+.sse-diff-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+  padding: 12px;
+  overflow-y: auto;
+}
+
+.sse-diff-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.sse-diff-top .sse-diff {
+  height: 26px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+
+.sse-diff-warnings {
+  margin: 0;
+  padding: 6px 10px;
+  list-style: none;
+  border: 1px solid #c43d33;
+  border-radius: 8px;
+  background: rgb(196 61 51 / 0.12);
+  font-size: 12px;
+}
+
+.sse-diff-party {
+  margin: 0 0 6px;
+  font-size: 12px;
+}
+
+.sse-diff-inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px 12px;
+}
+
+.sse-diff-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.sse-diff-table th {
+  color: var(--sse-muted);
+  font-weight: 600;
+  text-align: left;
+}
+
+.sse-diff-table th, .sse-diff-table td {
+  padding: 3px 6px 3px 0;
+  border-bottom: 1px solid var(--sse-line);
+}
+
+.sse-diff-table small, .sse-diff-note {
+  color: var(--sse-muted);
+}
+
+.sse-diff-unknown td {
+  color: #c43d33;
+}
+
+.sse-diff-mark td, li.sse-diff-mark {
+  font-weight: 700;
+}
+
+.sse-diff-thresholds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+}
+
+.sse-diff-thresholds li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sse-diff-shell .sse-footer {
+  margin: 0;
+  padding: 8px 12px;
+}
+
+.sse-diff-table thead, .sse-diff-table tbody, .sse-diff-table tr, .sse-diff-table th, .sse-diff-table td {
+  background: transparent;
+  color: inherit;
+}
+
+.sse-diff-table th {
+  color: var(--sse-muted);
+}
+
+.sse-preview-hint .sse-diff {
+  flex-direction: row;
+  gap: 5px;
+}
+
+.sse-preview-hint .sse-diff .sse-diff-text {
+  display: inline;
+}

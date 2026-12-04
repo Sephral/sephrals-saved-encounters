@@ -18,12 +18,22 @@ export const SETTINGS = {
     signature: "SSE.SETTINGS.theme.signature", foundry: "SSE.SETTINGS.theme.foundry"}},
   placeHidden: {type: Boolean, default: false, scope: "client", onChange: "redraw"},
   combatAddPlayers: {type: Boolean, default: true, scope: "client", onChange: "redraw"},
-  pinShowsName: {type: Boolean, default: true}
+  pinShowsName: {type: Boolean, default: true},
+  // Difficulty and XP budget: only in the systems whose rules are known, and only a GM sees it
+  showDifficulty: {type: Boolean, default: true, scope: "client", onChange: "difficulty", systems: ["dnd5e", "pf2e"]},
+  difficultyRules: {type: String, default: "auto", onChange: "difficulty", systems: ["dnd5e"], choices: {
+    auto: "SSE.SETTINGS.difficultyRules.auto", 2024: "SSE.SETTINGS.difficultyRules.2024",
+    2014: "SSE.SETTINGS.difficultyRules.2014"}},
+  partyLevel: {type: Number, default: 0, onChange: "difficulty", systems: ["dnd5e", "pf2e"],
+    range: {min: 0, max: 30, step: 1}},
+  partySize: {type: Number, default: 0, onChange: "difficulty", systems: ["dnd5e", "pf2e"],
+    range: {min: 0, max: 20, step: 1}}
 };
 
 /**
  * Register all settings of the module and its menus.
- * @param {{language: Function, redraw: Function, openEncounters: Function, placements: Function}} handlers
+ * @param {{language: Function, redraw: Function, openEncounters: Function, placements: Function,
+ *   difficulty: Function}} handlers
  */
 export function registerSettings(handlers) {
   openEncountersMenu = handlers.openEncounters;
@@ -32,9 +42,11 @@ export function registerSettings(handlers) {
       name: `SSE.SETTINGS.${key}.name`,
       hint: `SSE.SETTINGS.${key}.hint`,
       scope: def.scope ?? "world",
-      config: true,
+      // Settings of a rule set show only in the systems that have it
+      config: !def.systems || def.systems.includes(game.system?.id),
       type: def.type,
       choices: def.choices,
+      range: def.range,
       default: def.default,
       onChange: def.onChange ? value => handlers[def.onChange]?.(value) : undefined
     });

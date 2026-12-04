@@ -81,13 +81,16 @@ export function cancelPreview() {
  * The inside of the hint: what a click does, how to turn the group and how to cancel.
  * @param {string} label
  * @param {boolean} pin
+ * @param {{text: string, tier: number}|null} [difficulty]   The difficulty of the group about to be placed
  * @returns {string}
  */
-export function hintHtml(label, pin) {
+export function hintHtml(label, pin, difficulty = null) {
+  const level = difficulty?.text
+    ? `<small class="sse-preview-diff"><span class="sse-diff sse-tier-${Number(difficulty.tier) || 0}"><i class="fa-solid fa-scale-balanced" inert></i> <span class="sse-diff-text">${esc(difficulty.text)}</span></span></small>` : "";
   const turning = pin ? "" : `<small class="sse-preview-turn">${esc(turnHint())}
       <b class="sse-preview-facing" hidden></b></small>`;
   return `<i class="fa-solid ${pin ? "fa-location-dot" : "fa-dragon"}" inert></i>
-      <span><strong>${esc(label)}</strong>${turning}<small>${esc(t("SSE.Preview.keys"))}</small></span>`;
+      <span><strong>${esc(label)}</strong>${level}${turning}<small>${esc(t("SSE.Preview.keys"))}</small></span>`;
 }
 
 /**
@@ -113,9 +116,11 @@ export class PlacementPreview {
    * @param {string} options.label       What a click does
    * @param {boolean} [options.pin=false]  Show a pin marker instead of tokens
    * @param {number} [options.turns=0]   Quarter turns clockwise to start with
+   * @param {{text: string, tier: number}|null} [options.difficulty]   Shown in the hint
    */
-  constructor({layout, label, pin = false, turns = 0}) {
+  constructor({layout, label, pin = false, turns = 0, difficulty = null}) {
     this.layout = layout;
+    this.difficulty = difficulty;
     this.label = label;
     this.pin = pin;
     this.turns = normalTurns(turns);
@@ -167,7 +172,7 @@ export class PlacementPreview {
     this.layer.className = "sse-preview-layer";
     this.hint = document.createElement("div");
     this.hint.className = "sse-preview-hint";
-    this.hint.innerHTML = hintHtml(this.label, this.pin);
+    this.hint.innerHTML = hintHtml(this.label, this.pin, this.difficulty);
     document.body.append(this.layer, this.hint);
     this.#showFacing();
     // Foundry hands no keys to its keybindings while a text field has the focus, the search field for example
