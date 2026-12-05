@@ -5,7 +5,7 @@ Saved Encounters is a tool for the GM. Players never see its windows, its encoun
 ## Saving an encounter
 
 1. Put the monsters on a map the way they should stand and select them (drag a box or Shift and click).
-2. Click *Save selected tokens as an encounter* in the token controls on the left, or *Save selected tokens* in the encounters window.
+2. Click *Save selected tokens as an encounter* in the token controls on the left, or *Save selected tokens* in the encounters window. Or click *Save as encounter* in the token HUD (right click a token): it saves everything selected when the HUD's token is part of the selection, otherwise just that token.
 3. In the window that opens:
    * **Name** and **Folder.** Encounters live in the journal folder *Encounters*. Choose one of its subfolders or *New folder…* to make one.
    * **Monsters.** One line per actor with the number of saved tokens. In *How many* you can type a number or a dice formula such as `1d4+1`. It is rolled every time you place the encounter. Empty places the tokens as saved. Unique characters (tokens linked to their actor, like a named villain) get no count: they are placed once, see [Unique characters](#unique-characters).
@@ -32,6 +32,8 @@ Open it with *Saved encounters* in the token controls, the button *Saved Encount
 | Turn left, turn right | Turn the group 90° for the next placement and the pin, without placing it. |
 | Loot | Rolls the loot table of the encounter. With Sephral’s Loot Ledger active it opens the Loot Ledger's preview, so the loot goes straight into the party's loot table. Without it the table is drawn into the chat, and the loot section of the editor says so. |
 | Edit, open, delete | Edit opens the window from saving. Open shows the journal entry. Delete removes the encounter and its pins, monsters already on a map stay. |
+
+**Drag onto the map.** Drag an encounter by its row (its pictures show the grab hand) onto the map and it stands where you drop it, with the counts rolled, the remembered facing, the grid snap and the same rules as *Place*. Hold Shift while you drop to switch the grid snap off. There is no ghost while you drag, the browser does not let the map follow a drag, so use *Place* when you want to see the group first. Only GMs can drop encounters.
 
 Two switches on top: *Place hidden* places every monster hidden from the players, *The heroes join the fight* is described above. Both are also in the module settings.
 
@@ -96,7 +98,7 @@ In D&D 5e and Pathfinder 2e an encounter shows how hard it is for your party, as
 **D&D rules.** The XP of a creature is the one the system shows on the monster, from its challenge rating. The rules follow the setting *Encounter rules (D&D)*: automatic takes the rules version of the world.
 
 * 2024: the XP of all creatures against the XP budget per character level (Low, Moderate, High), times the party size. The encounter counts as the lowest budget it fits in, more than High is *Over budget*. The table is the one D&D 5e ships.
-* 2014: the thresholds Easy, Medium, Hard and Deadly per level, times the party size. The XP of all monsters is multiplied by 1, 1.5, 2, 2.5, 3 or 4 for 1, 2, 3 to 6, 7 to 10, 11 to 14 or 15 and more monsters. A party of fewer than 3 takes the next higher multiplier, a party of 6 or more the next lower. The highest threshold the adjusted XP reaches counts, below Easy is Trivial. The badge shows the plain XP, the window shows the multiplier and the adjusted XP.
+* 2014: the thresholds Easy, Medium, Hard and Deadly per level, times the party size. The XP of all monsters is multiplied by 1, 1.5, 2, 2.5, 3 or 4 for 1, 2, 3 to 6, 7 to 10, 11 to 14 or 15 and more monsters. A party of fewer than 3 takes the next higher multiplier, a party of 6 or more the next lower. The highest threshold the adjusted XP reaches counts, below Easy is Trivial. The badge shows the adjusted XP, so it matches the thresholds. The window shows the plain XP, the multiplier and the adjusted XP.
 
 **Pathfinder 2e rules.** A creature gives XP by its level minus the party level: 10, 15, 20, 30, 40, 60, 80, 120 and 160 for minus 4 up to plus 4. Lower than minus 4 gives no XP. Higher than plus 4 has no XP in the rules: it counts as 160, the window warns and the encounter counts as over budget. A simple hazard is worth a fifth of a creature of its level, a complex hazard as much as a creature. The budget for 4 characters is Trivial 40, Low 60, Moderate 80, Severe 120 and Extreme 160. Each character more or fewer changes it by 10, 15, 20, 30 and 40. The encounter counts as the lowest budget it fits in.
 
@@ -122,6 +124,10 @@ In D&D 5e and Pathfinder 2e an encounter shows how hard it is for your party, as
 ## Keys
 
 Two keys have no default, set them in Foundry's key settings under Saved Encounters: *Save the selected tokens as an encounter* and *Open the saved encounters*. *Turn the group left while placing* (Q) and *Turn the group right while placing* (E) only act while a group follows the mouse, see [Turning the group](#turning-the-group).
+
+## Tips
+
+The encounters window shows one quiet tip at a time about a feature you have not used yet (*Did you know?*), with *Show me*, *Next tip*, *Hide this tip* and *No tips*. Tips are kept in the browser per world. The client setting *Show tips* switches them off. The sample windows list all tips.
 
 ## Self test
 

@@ -317,11 +317,13 @@ export class EncounterEditor extends HandlebarsApplicationMixin(ApplicationV2) {
 
 /**
  * Save the tokens the GM has selected as a new encounter: open the editor with them.
+ * @param {TokenDocument[]|null} [tokenDocuments]   These tokens instead of the selection (the token HUD)
  * @returns {Promise<EncounterEditor|null>}
  */
-export async function saveSelected() {
+export async function saveSelected(tokenDocuments = null) {
   if ( !game.user.isGM ) return null;
-  const tokens = canvas?.ready ? canvas.tokens.controlled.map(token => token.document) : [];
+  const tokens = tokenDocuments?.length ? tokenDocuments
+    : (canvas?.ready ? canvas.tokens.controlled.map(token => token.document) : []);
   if ( !tokens.length ) {
     ui.notifications.warn(t("SSE.Notice.selectTokens"));
     return null;

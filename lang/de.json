@@ -90,7 +90,8 @@
       "groupLine": "{count} {name}",
       "placedOn": "{count} auf {scene}",
       "pinnedOn": "Positionsmarker auf {scenes}",
-      "hasLoot": "Beutetabelle"
+      "hasLoot": "Beutetabelle",
+      "dragHint": "Auf die Karte ziehen zum Platzieren"
     },
     "Editor": {
       "newTitle": "Begegnung speichern",
@@ -221,7 +222,8 @@
       "difficulty": "Schwierigkeitsfenster (Regeln 2024, Zahlenformel)",
       "difficulty2014": "Schwierigkeitsfenster (Regeln 2014, Multiplikator)",
       "difficultyPf2e": "Schwierigkeitsfenster (Pathfinder 2e, Warnung)",
-      "previewDifficulty": "Platzierungshinweis mit Schwierigkeit"
+      "previewDifficulty": "Platzierungshinweis mit Schwierigkeit",
+      "tips": "Tipps"
     },
     "Difficulty": {
       "title": "Schwierigkeit der Begegnung",
@@ -269,7 +271,7 @@
       "difficulty": "Schwierigkeit",
       "thresholds": "Schwellen der Gruppe",
       "close": "Schließen",
-      "sourceParty": "Gruppe {name}: {size} Charaktere, Stufe {level}.",
+      "sourceParty": "{name}: {size} Charaktere, Stufe {level}.",
       "sourcePlayers": "Keine Gruppe angelegt, deshalb zählen die {size} Spielercharaktere, Stufe {level}.",
       "sourceSet": "Von Hand eingestellt: {size} Charaktere, Stufe {level}.",
       "sourceNone": "Keine Gruppe gefunden.",
@@ -291,6 +293,17 @@
       "how2024": "Die XP aller Kreaturen gegen das XP-Budget der Gruppe. Die Begegnung zählt als das kleinste Budget, in das sie passt.",
       "how2014": "Die XP aller Monster mal dem Multiplikator für ihre Zahl, gegen die Schwellen der Gruppe. Die höchste erreichte Schwelle zählt.",
       "howPf2e": "Die XP jeder Kreatur nach ihrer Stufe gegen die Gruppenstufe, gegen das Budget für die Gruppengröße. Die Begegnung zählt als das kleinste Budget, in das sie passt."
+    },
+    "HUD": {
+      "save": "Als Begegnung speichern"
+    },
+    "Tips": {
+      "hudSave": "Wähle Tokens auf der Karte aus und klick im Token-HUD auf das Gruppen-Symbol, um sie als Begegnung zu speichern.",
+      "dragPlace": "Zieh eine Begegnung aus dieser Liste auf die Karte, dann steht sie dort, wo du loslässt. Mit gedrückter Umschalttaste ohne Raster.",
+      "again": "Erneut platzieren räumt die Tokens vom letzten Mal weg und stellt die Gruppe wieder an dieselbe Stelle.",
+      "pin": "Heft eine Begegnung als Pin an die Karte. Doppelklick auf den Pin öffnet sie, Alt und Doppelklick platziert sie.",
+      "loot": "Gib einer Begegnung im Editor eine Beutetabelle. Der Münzen-Knopf in der Liste würfelt dann die Beute.",
+      "difficulty": "Klick auf das Schwierigkeits-Abzeichen einer Begegnung, dann siehst du die XP-Rechnung dahinter."
     }
   }
 }

@@ -11,6 +11,8 @@ import {placeAgain, placeAtPin, placeEncounter, placePin, removePlaced, rollLoot
 import {facingLabel} from "./preview.mjs";
 import {deleteEncounter, encounterOf, encounterRoot, findEncounter, pinnedScenes, pinsOf, placedTokens, turnsOf,
   worldEncounters} from "./store.mjs";
+import {dragPayload} from "./quick.mjs";
+import {renderTip} from "./tips.mjs";
 import {markUsed} from "./usage.mjs";
 
 const {ApplicationV2, HandlebarsApplicationMixin} = foundry.applications.api;
@@ -100,6 +102,7 @@ export class EncountersApp extends HandlebarsApplicationMixin(ApplicationV2) {
         placeHidden: t("SSE.SETTINGS.placeHidden.name"),
         combatAddPlayers: t("SSE.SETTINGS.combatAddPlayers.name"),
         empty: t("SSE.Window.empty"),
+        dragHint: t("SSE.Window.dragHint"),
         place: t("SSE.Window.place"),
         fight: t("SSE.Window.fight"),
         pin: t("SSE.Window.pin"),
@@ -215,7 +218,25 @@ export class EncountersApp extends HandlebarsApplicationMixin(ApplicationV2) {
         else this.#closed.add(details.dataset.folder);
       });
     }
+    for ( const row of this.element.querySelectorAll(".sse-row[data-uuid]") ) {
+      row.addEventListener("dragstart", event => this.#onDragStart(event, row));
+    }
+    renderTip(this.element.querySelector(".window-content"), MODULE_ID, {app: this});
     this.#filter();
+  }
+
+  /**
+   * Dragging a row: the canvas takes the drop (see quick.mjs). The picture that follows the pointer is the row's
+   * portraits.
+   * @param {DragEvent} event
+   * @param {HTMLElement} row
+   */
+  #onDragStart(event, row) {
+    if ( this.isSample ) return event.preventDefault();
+    event.dataTransfer.setData("text/plain", JSON.stringify(dragPayload(row.dataset.uuid)));
+    event.dataTransfer.effectAllowed = "copy";
+    const image = row.querySelector(".sse-portraits");
+    if ( image ) event.dataTransfer.setDragImage(image, 24, 24);
   }
 
   /** Hide the encounters that do not match the search. */

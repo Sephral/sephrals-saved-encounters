@@ -10,6 +10,7 @@ import {EncountersApp} from "./encounters-app.mjs";
 import {hintHtml, showFacing} from "./preview.mjs";
 import {SAMPLE_LOOT, sampleEncounter, sampleEncounterList, sampleInfoOf, samplePartyInfo} from "./sample-data.mjs";
 import {pageLabels} from "./store.mjs";
+import {tipListHtml} from "./tips.mjs";
 import {blockedForm, closeSample, markSample, openSampleDialog, openSampleHtml, sampleActions, sampleCast, sampleId,
   sampleText} from "./samples.mjs";
 
@@ -200,6 +201,9 @@ export function sampleWindows() {
 
   add("list", title, `${title}: ${t("SSE.Sample.list")}`, () => openList("list"));
   add("list-empty", title, `${title}: ${t("SSE.Sample.listEmpty")}`, () => openList("list-empty", {empty: true}));
+
+  add("tips", title, `${title}: ${t("SSE.Sample.tips")}`, () => openSampleHtml({moduleId: MODULE_ID, id: "tips",
+    title: t("SSE.Sample.tips"), width: 560, body: tipListHtml(MODULE_ID)}));
 
   const editorTitle = t("SSE.Editor.newTitle");
   const full = () => list()[0];

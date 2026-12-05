@@ -18,8 +18,8 @@
     <details class="sse-folder" data-folder="{{id}}" {{#unless closed}}open{{/unless}} style="--sse-depth: {{depth}}">
       <summary><i class="fa-solid fa-folder" inert></i> <span>{{name}}</span> <span class="sse-count">{{count}}</span></summary>
       {{#each encounters}}
-      <article class="sse-row" data-uuid="{{uuid}}" data-search="{{needle}}">
-        <div class="sse-portraits">
+      <article class="sse-row" data-uuid="{{uuid}}" data-search="{{needle}}" draggable="true">
+        <div class="sse-portraits" data-tooltip="{{../../text.dragHint}}">
           {{#each portraits}}<img src="{{src}}" alt="{{name}}" title="{{name}}" loading="lazy" draggable="false">{{/each}}
           {{#if more}}<span class="sse-more">+{{more}}</span>{{/if}}
         </div>

@@ -90,7 +90,8 @@
       "groupLine": "{count} {name}",
       "placedOn": "{count} on {scene}",
       "pinnedOn": "Pin on {scenes}",
-      "hasLoot": "Loot table"
+      "hasLoot": "Loot table",
+      "dragHint": "Drag onto the map to place"
     },
     "Editor": {
       "newTitle": "Save encounter",
@@ -221,7 +222,8 @@
       "difficulty": "Difficulty window (2024 rules, count formula)",
       "difficulty2014": "Difficulty window (2014 rules, multiplier)",
       "difficultyPf2e": "Difficulty window (Pathfinder 2e, warning)",
-      "previewDifficulty": "Placement hint with difficulty"
+      "previewDifficulty": "Placement hint with difficulty",
+      "tips": "Tips"
     },
     "Difficulty": {
       "title": "Encounter difficulty",
@@ -269,7 +271,7 @@
       "difficulty": "Difficulty",
       "thresholds": "Thresholds of the party",
       "close": "Close",
-      "sourceParty": "Party {name}: {size} characters, level {level}.",
+      "sourceParty": "{name}: {size} characters, level {level}.",
       "sourcePlayers": "No party actor, so the {size} player characters count, level {level}.",
       "sourceSet": "Set by hand: {size} characters, level {level}.",
       "sourceNone": "No party found.",
@@ -291,6 +293,17 @@
       "how2024": "The XP of all creatures against the XP budget of the party. The encounter counts as the lowest budget it fits in.",
       "how2014": "The XP of all monsters times the multiplier for their number, against the thresholds of the party. The highest threshold reached counts.",
       "howPf2e": "The XP of each creature by its level against the party level, against the budget for the party size. The encounter counts as the lowest budget it fits in."
+    },
+    "HUD": {
+      "save": "Save as encounter"
+    },
+    "Tips": {
+      "hudSave": "Select tokens on the map and click the group symbol in the token HUD to save them as an encounter.",
+      "dragPlace": "Drag an encounter from this list onto the map. It stands where you drop it. Shift drops it without the grid snap.",
+      "again": "Place again removes the tokens of the last placement and puts the group back on the same spot.",
+      "pin": "Pin an encounter to the map. Double click the pin opens it, Alt and double click places it.",
+      "loot": "Give an encounter a loot table in its editor. The coins button in the list then rolls the loot.",
+      "difficulty": "Click the difficulty badge of an encounter to see the XP calculation behind it."
     }
   }
 }

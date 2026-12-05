@@ -13,6 +13,7 @@ import {PlacementPreview} from "./preview.mjs";
 import {encounterOf, findEncounter, forgetPlacement, placedTokens, placementOf, rememberPlacement, rememberTurns,
   turnsOf} from "./store.mjs";
 import {trace} from "./debug.mjs";
+import {tipUsed} from "./tips.mjs";
 import {countFeature} from "./usage.mjs";
 
 /**
@@ -358,6 +359,7 @@ export async function placeAgain(ref) {
   const {tokens} = placedTokens(entry.uuid);
   if ( tokens.length ) await scene.deleteEmbeddedDocuments("Token", tokens.map(token => token.id));
   countFeature(MODULE_ID, "placedAgain");
+  tipUsed(MODULE_ID, "placedAgain");
   // A placement from before the group could turn faced the saved way
   return placeEncounter(entry, {center: placement.center, scene, levelId: placement.levelId,
     counts: placement.counts, turns: placement.turns ?? 0});
@@ -415,6 +417,7 @@ export async function placePin(ref) {
   if ( hasLevels() && canvas.level ) data.levels = [canvas.level.id];
   const [note] = await scene.createEmbeddedDocuments("Note", [data]);
   countFeature(MODULE_ID, "pinPlaced");
+  tipUsed(MODULE_ID, "pinPlaced");
   trace.add("pin", {encounter: entry.uuid, scene: scene.uuid, note: note?.id});
   const shown = game.settings.get("core", "notesDisplayToggle") || (canvas.activeLayer === canvas.notes);
   ui.notifications.info(t(shown ? "SSE.Notice.pinned" : "SSE.Notice.pinnedHidden", {name: entry.name}));
@@ -496,6 +499,7 @@ export async function rollLoot(ref) {
   }
   const ledger = game.modules.get("sephrals-loot-ledger");
   countFeature(MODULE_ID, "lootRolled");
+  tipUsed(MODULE_ID, "lootRolled");
   if ( ledger?.active && (typeof ledger.api?.rollLoot === "function") ) {
     await ledger.api.rollLoot(table);
     trace.add("loot", {encounter: entry.uuid, table: table.uuid, to: "ledger"});

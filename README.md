@@ -12,6 +12,7 @@
 
 * **Save what is on the map:** select the monsters, click once and they are kept with their formation, names, pictures, sizes and hidden state.
 * **Place with a preview:** the group follows your mouse over the map as a ghost and snaps to the grid. A click sets it down, also on maps with another grid size, on hexes and on gridless maps.
+* **HUD save, drag to place:** save from the token HUD, drag an encounter onto the map.
 * **Turn the group:** press Q or E while you place and the whole formation turns by 90 degrees. The encounter and its pin remember which way it faces.
 * **Counts that roll:** give the goblins `1d4+1` and every placement brings a different war band. Extra monsters find free squares next to their friends.
 * **Unique villains stay unique:** a named boss linked to his actor stands on a scene only once. Place the encounter again and he is left out with a short notice, while his goblins still come.

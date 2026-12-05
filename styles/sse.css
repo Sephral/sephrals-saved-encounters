@@ -693,9 +693,19 @@
   padding: 8px 12px;
 }
 
-.sse-diff-table thead, .sse-diff-table tbody, .sse-diff-table tr, .sse-diff-table th, .sse-diff-table td {
+/* Core paints tables (the table itself, the header and every other row) in the colors of its own theme: dark rows
+   under dark text in this light window. The table takes the window's colors instead. */
+.sse-diff-table, .sse-diff-table thead, .sse-diff-table tbody, .sse-diff-table tr, .sse-diff-table th, .sse-diff-table td {
   background: transparent;
   color: inherit;
+}
+
+.sse-diff-table {
+  margin: 0;
+}
+
+.sse-diff-table thead {
+  border: 0;
 }
 
 .sse-diff-table th {
@@ -709,4 +719,22 @@
 
 .sse-preview-hint .sse-diff .sse-diff-text {
   display: inline;
+}
+
+/* Rows are dragged onto the map */
+.sse-encounters .sse-row[draggable="true"] {
+  cursor: grab;
+}
+
+.sse-encounters .sse-row[draggable="true"]:active {
+  cursor: grabbing;
+}
+
+.sse-encounters .sse-row button,
+.sse-encounters .sse-row [data-tooltip] {
+  cursor: pointer;
+}
+
+.sse-encounters .sse-row .sse-portraits {
+  cursor: grab;
 }

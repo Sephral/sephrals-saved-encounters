@@ -8,6 +8,7 @@ import {MODULE_ID, TEMPLATES, addSettingsGear, esc, isShown, setting, t} from ".
 import {DND2024_BUDGET, assess, countRange, crXp, formatXp} from "./difficulty-math.mjs";
 import {savedCounts} from "./encounter-data.mjs";
 import {encounterOf, findEncounter} from "./store.mjs";
+import {tipUsed} from "./tips.mjs";
 import {countFeature} from "./usage.mjs";
 
 const {ApplicationV2, HandlebarsApplicationMixin} = foundry.applications.api;
@@ -222,7 +223,8 @@ export async function assessEncounter(encounter, {counts = null, ruleset = rules
  * @returns {string}
  */
 function scenarioText(scenario) {
-  const xp = formatXp(scenario.total, game.i18n.lang);
+  // The XP the level was judged by: for the 2014 rules the adjusted XP, so the badge matches the thresholds
+  const xp = formatXp(scenario.adjusted ?? scenario.total, game.i18n.lang);
   if ( !scenario.level ) return t("SSE.Difficulty.xpOnly", {xp});
   return t("SSE.Difficulty.badge", {level: t(`SSE.Difficulty.Level.${scenario.level.key}`), xp});
 }
@@ -460,7 +462,10 @@ export async function openDifficulty(ref, options = {}) {
   const existing = foundry.applications.instances.get("sse-difficulty");
   if ( existing ) await existing.close();
   const app = new DifficultyApp({source, name, ...options});
-  if ( !options.sample ) countFeature(MODULE_ID, "difficultyDetails");
+  if ( !options.sample ) {
+    countFeature(MODULE_ID, "difficultyDetails");
+    tipUsed(MODULE_ID, "difficultyDetails");
+  }
   return app.render({force: true});
 }
 

@@ -1,7 +1,7 @@
 import {MODULE_ID, TESTED_VERSIONS, setting, t} from "./config.mjs";
 import {registerDebug} from "./debug.mjs";
 import {saveDebugFile} from "./debug-file.mjs";
-import {clearInfoCache, difficultyOf, openDifficulty, refreshDifficulty} from "./difficulty.mjs";
+import {clearInfoCache, difficultyEnabled, difficultyOf, openDifficulty, refreshDifficulty} from "./difficulty.mjs";
 import {registerHubModule} from "./hub.mjs";
 import {editEncounter, saveSelected} from "./editor-app.mjs";
 import {openEncounters, refreshEncounters} from "./encounters-app.mjs";
@@ -13,6 +13,8 @@ import {noticeNewVersions, runSelfTest} from "./selftest.mjs";
 import {changeLanguage, registerSettings} from "./settings.mjs";
 import {encounterOf, isEncounter, placementOf, turnsOf, worldEncounters} from "./store.mjs";
 import {sampleWindows} from "./sample-windows.mjs";
+import {onDropCanvasData, onRenderTokenHUD} from "./quick.mjs";
+import {registerTips} from "./tips.mjs";
 import {registerUsage} from "./usage.mjs";
 
 /** The tools in the token controls. */
@@ -20,6 +22,15 @@ const TOOLS = {save: "sseSave", open: "sseEncounters"};
 
 Hooks.once("init", () => {
   registerHubModule({moduleId: MODULE_ID, tested: TESTED_VERSIONS});
+  registerTips(MODULE_ID, [
+    {key: "hudSaved", text: "SSE.Tips.hudSave"},
+    {key: "dragPlaced", text: "SSE.Tips.dragPlace", highlight: ".sse-row .sse-portraits"},
+    {key: "placedAgain", text: "SSE.Tips.again"},
+    {key: "pinPlaced", text: "SSE.Tips.pin", highlight: "[data-action='pin']"},
+    {key: "lootRolled", text: "SSE.Tips.loot"},
+    {key: "difficultyDetails", text: "SSE.Tips.difficulty", available: () => difficultyEnabled(),
+      highlight: ".sse-diff"}
+  ]);
   registerSettings({
     language: value => changeLanguage(value, refreshEncounters),
     redraw: refreshEncounters,
@@ -33,12 +44,14 @@ Hooks.once("init", () => {
   // Counted only on the active GM's client, like every Sephral module
   registerUsage(MODULE_ID, {
     features: ["encounterSaved", "encounterPlaced", "combatStarted", "pinPlaced", "placedAtPin", "placedAgain",
-      "tokensRemoved", "actorAdded", "lootRolled", "difficultyDetails"],
+      "tokensRemoved", "actorAdded", "lootRolled", "difficultyDetails", "hudSaved", "dragPlaced"],
     settings: ["theme", "placeHidden", "combatAddPlayers", "pinShowsName", "showDifficulty"]
   });
   registerKeys();
   registerDebug();
   Hooks.on("getSceneControlButtons", onGetSceneControlButtons);
+  Hooks.on("renderTokenHUD", onRenderTokenHUD);
+  Hooks.on("dropCanvasData", onDropCanvasData);
   Hooks.on("renderJournalDirectory", onRenderJournalDirectory);
   Hooks.on("getHeaderControlsJournalEntrySheet", onJournalHeaderControls);
   Hooks.on("activateNote", onActivateNote);
