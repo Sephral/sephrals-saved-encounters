@@ -51,7 +51,9 @@
     "gear": "Einstellungen",
     "Tool": {
       "open": "Gespeicherte Begegnungen",
-      "save": "Ausgewählte Tokens als Begegnung speichern"
+      "save": "Ausgewählte Tokens als Begegnung speichern",
+      "menuOpen": "Begegnungen",
+      "menuSave": "Auswahl sichern"
     },
     "Keys": {
       "saveSelected": "Ausgewählte Tokens als Begegnung speichern",

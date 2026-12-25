@@ -51,7 +51,9 @@
     "gear": "Settings",
     "Tool": {
       "open": "Saved encounters",
-      "save": "Save selected tokens as an encounter"
+      "save": "Save selected tokens as an encounter",
+      "menuOpen": "Encounters",
+      "menuSave": "Save selection"
     },
     "Keys": {
       "saveSelected": "Save the selected tokens as an encounter",

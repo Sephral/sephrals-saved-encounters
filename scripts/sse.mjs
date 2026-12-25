@@ -3,6 +3,7 @@ import {registerDebug} from "./debug.mjs";
 import {saveDebugFile} from "./debug-file.mjs";
 import {clearInfoCache, difficultyEnabled, difficultyOf, openDifficulty, refreshDifficulty} from "./difficulty.mjs";
 import {registerHubModule} from "./hub.mjs";
+import {registerTools} from "./menu.mjs";
 import {editEncounter, saveSelected} from "./editor-app.mjs";
 import {openEncounters, refreshEncounters} from "./encounters-app.mjs";
 import {applyModuleLanguage} from "./language.mjs";
@@ -22,6 +23,10 @@ const TOOLS = {save: "sseSave", open: "sseEncounters"};
 
 Hooks.once("init", () => {
   registerHubModule({moduleId: MODULE_ID, tested: TESTED_VERSIONS});
+  registerTools(MODULE_ID, {tools: [
+    {control: TOOLS.open, title: "SSE.Tool.menuOpen", category: "scene", order: 10},
+    {control: TOOLS.save, title: "SSE.Tool.menuSave", category: "scene", order: 20}
+  ]});
   registerTips(MODULE_ID, [
     {key: "hudSaved", text: "SSE.Tips.hudSave"},
     {key: "dragPlaced", text: "SSE.Tips.dragPlace", highlight: ".sse-row .sse-portraits"},

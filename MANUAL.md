@@ -133,6 +133,14 @@ The encounters window shows one quiet tip at a time about a feature you have not
 
 *Run self test* in the module settings checks what placing needs in Foundry: grid snapping, the conversion between screen and map, initiative, compendium import, dialogs, drag and drop, the storage, every saved encounter, and a test placement on the viewed scene, and in D&D 5e and Pathfinder 2e that the party and the XP tables the difficulty reads are there. The result comes as a notification and a chat message only you see, with the Foundry version the module was verified with. After a Foundry update you get a one time notice to run it.
 
+## Module tools
+
+When Sephral's modules bring more than two tools, one button in the token controls on the left collects them: *Sephral’s Module Tools* (grid icon). A click opens a small window that lists every tool by name, sorted into categories. With many modules it has a tab for each category, a search and the tools used last. It only shows what this user may use.
+
+The star behind a name keeps a tool in the bar, right below the button, and another click takes it out again. Every user decides this for themselves. Until then a few tools are chosen. Switches that show a state, for example a running recording, always stay in the bar, and so do the buttons of all other modules.
+
+Arrow keys move through the list, Enter opens a tool and Escape closes the window. With one or two tools there is no such button, and the modules keep their own buttons in the bar.
+
 ## Debug file
 
 For bug reports, the GM saves one file about all of Sephral’s modules in this world: `Save debug file` in the module settings, or `Save Debug File (Sephral’s Modules)` in the context menu of a chat message. It holds the versions of Foundry, the system and the active modules, the settings of the modules and what they recorded, for Saved Encounters the number of encounters with their groups and counts, the last placements, the number of pins, the viewed scene and its grid, and the recent saves, placements, fights and pins. Notes and token data are left out. Macros call `game.modules.get("sephrals-saved-encounters").api.saveDebugFile()`.
