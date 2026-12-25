@@ -107,7 +107,7 @@
       "tokenOne": "1 Token",
       "tokens": "{count} Tokens",
       "formula": "Wie viele",
-      "formulaHint": "Leer platziert sie wie gespeichert. Eine Zahl oder Würfelformel wie 1d4+1 wird bei jedem Platzieren gewürfelt.",
+      "formulaHint": "Leer platziert sie wie gespeichert. Eine Zahl oder Würfelformel wie 1W4+1 wird bei jedem Platzieren gewürfelt.",
       "unique": "Ein einzigartiger Charakter, wird einmal platziert und ausgelassen, wenn er schon auf der Szene steht",
       "remove": "Entfernen",
       "drop": "Ziehe Akteure aus der Seitenleiste oder einem Kompendium hierher, um sie hinzuzufügen.",
@@ -137,9 +137,12 @@
       "rolled": "gewürfelt: {formula}",
       "loot": "Beute"
     },
+    "Dice": {
+      "letter": "W"
+    },
     "Preview": {
-      "place": "Klicke, um {name} zu platzieren ({count} Tokens)",
-      "placeFight": "Klicke, um {name} zu platzieren und den Kampf zu beginnen ({count} Tokens)",
+      "place": "Klicke, um {name} zu platzieren ({count}\u00a0Tokens)",
+      "placeFight": "Klicke, um {name} zu platzieren und den Kampf zu beginnen ({count}\u00a0Tokens)",
       "pin": "Klicke, um den Positionsmarker für {name} zu setzen",
       "keys": "Umschalt: ohne Raster · Rechtsklick oder Esc: abbrechen"
     },

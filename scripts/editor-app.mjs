@@ -3,11 +3,11 @@
  * a compendium, a loot table and notes.
  */
 
-import {MODULE_ID, TEMPLATES, addSettingsGear, imageOr, setting, t} from "./config.mjs";
+import {MODULE_ID, TEMPLATES, addSettingsGear, diceText, imageOr, setting, t} from "./config.mjs";
 import {actorRef, actorRefOfToken, prototypeData} from "./actors.mjs";
 import {applyBadge, assessEncounter, badgeOf, difficultyEnabled, openDifficulty} from "./difficulty.mjs";
 import {addActorToken, buildEncounter, groupSummary, looksLikeFormula, normalizeEncounter,
-  removeGroup} from "./encounter-data.mjs";
+  readDice, removeGroup} from "./encounter-data.mjs";
 import {createEncounter, createEncounterFolder, encounterFolders, encounterOf, encounterRoot,
   updateEncounter} from "./store.mjs";
 import {trace} from "./debug.mjs";
@@ -69,6 +69,7 @@ export class EncounterEditor extends HandlebarsApplicationMixin(ApplicationV2) {
     const table = await this._lootTable();
     const groups = groupSummary(this.encounter).map(g => ({
       ...g,
+      formula: diceText(g.formula),
       img: imageOr(g.img),
       countLabel: t(g.count === 1 ? "SSE.Editor.tokenOne" : "SSE.Editor.tokens", {count: g.count})
     }));
@@ -172,7 +173,7 @@ export class EncounterEditor extends HandlebarsApplicationMixin(ApplicationV2) {
     for ( const input of form.querySelectorAll("input[data-formula]") ) {
       input.addEventListener("input", () => {
         const group = this.encounter.groups.find(g => g.key === input.dataset.formula);
-        if ( group ) group.formula = input.value.trim();
+        if ( group ) group.formula = readDice(input.value);
         input.classList.toggle("sse-invalid", !looksLikeFormula(input.value));
         this.#showDifficulty();
       });
@@ -267,9 +268,10 @@ export class EncounterEditor extends HandlebarsApplicationMixin(ApplicationV2) {
       return;
     }
     for ( const group of encounter.groups ) {
-      const raw = String(values[`formula.${group.key}`] ?? group.formula ?? "").trim();
+      const typed = String(values[`formula.${group.key}`] ?? group.formula ?? "").trim();
+      const raw = readDice(typed);
       if ( raw && (!looksLikeFormula(raw) || !Roll.validate(raw)) ) {
-        ui.notifications.warn(t("SSE.Editor.badFormula", {formula: raw, name: group.name}));
+        ui.notifications.warn(t("SSE.Editor.badFormula", {formula: typed, name: group.name}));
         return;
       }
       group.formula = group.linked ? "" : raw;

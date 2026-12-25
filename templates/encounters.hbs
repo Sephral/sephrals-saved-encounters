@@ -24,6 +24,7 @@
           {{#if more}}<span class="sse-more">+{{more}}</span>{{/if}}
         </div>
         <div class="sse-main">
+          <div class="sse-topline">
           <div class="sse-nameline">
             <span class="sse-name">{{name}}</span>
             {{#if difficulty}}
@@ -31,6 +32,15 @@
               data-tooltip="{{difficulty.tooltip}}"><i class="fa-solid fa-scale-balanced" inert></i>
               <span class="sse-diff-text">{{difficulty.text}}</span></button>
             {{/if}}
+          </div>
+          <div class="sse-manage">
+            <button type="button" class="sse-icon" data-action="edit" data-tooltip="{{../../text.edit}}"
+              aria-label="{{../../text.edit}}"><i class="fa-solid fa-pen" inert></i></button>
+            <button type="button" class="sse-icon" data-action="open" data-tooltip="{{../../text.open}}"
+              aria-label="{{../../text.open}}"><i class="fa-solid fa-book-open" inert></i></button>
+            <button type="button" class="sse-icon" data-action="delete" data-tooltip="{{../../text.delete}}"
+              aria-label="{{../../text.delete}}"><i class="fa-solid fa-trash" inert></i></button>
+          </div>
           </div>
           <div class="sse-summary">{{summary}}</div>
           {{#if meta.length}}
@@ -64,13 +74,6 @@
             <button type="button" class="sse-icon" data-action="loot" data-tooltip="{{../../text.loot}}"
               aria-label="{{../../text.loot}}"><i class="fa-solid fa-coins" inert></i></button>
             {{/if}}
-            <span class="sse-spacer"></span>
-            <button type="button" class="sse-icon" data-action="edit" data-tooltip="{{../../text.edit}}"
-              aria-label="{{../../text.edit}}"><i class="fa-solid fa-pen" inert></i></button>
-            <button type="button" class="sse-icon" data-action="open" data-tooltip="{{../../text.open}}"
-              aria-label="{{../../text.open}}"><i class="fa-solid fa-book-open" inert></i></button>
-            <button type="button" class="sse-icon" data-action="delete" data-tooltip="{{../../text.delete}}"
-              aria-label="{{../../text.delete}}"><i class="fa-solid fa-trash" inert></i></button>
           </div>
         </div>
       </article>

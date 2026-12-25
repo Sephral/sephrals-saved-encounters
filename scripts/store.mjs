@@ -4,7 +4,7 @@
  * encounter is kept in a hidden world setting.
  */
 
-import {ENCOUNTER_FLAG, FOLDER_FLAG, MODULE_ID, TURNS_FLAG, setting, t} from "./config.mjs";
+import {ENCOUNTER_FLAG, FOLDER_FLAG, MODULE_ID, TURNS_FLAG, diceText, setting, t} from "./config.mjs";
 import {normalTurns, normalizeEncounter, pageHtml, prunePlacements} from "./encounter-data.mjs";
 
 /** The flag on the page the module writes. */
@@ -164,7 +164,7 @@ export function pageLabels(lootName = null) {
     count: t("SSE.Page.count"),
     notes: t("SSE.Page.notes"),
     unique: t("SSE.Page.unique"),
-    rolled: formula => t("SSE.Page.rolled", {formula}),
+    rolled: formula => t("SSE.Page.rolled", {formula: diceText(formula)}),
     loot: t("SSE.Page.loot"),
     lootName
   };

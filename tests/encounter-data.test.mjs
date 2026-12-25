@@ -3,7 +3,7 @@ import test from "node:test";
 
 import {DATA_VERSION, MAX_COUNT, actorKey, addActorToken, arrangePoints, buildEncounter, clampCount, cleanFormula, freeSpot,
   groupSummary, limitLinked, looksLikeFormula, nextGroupKey, normalTurns, normalizeEncounter, overlaps, pageHtml, planBounds,
-  planPlacement, planPoints, prunePlacements, relativeLayout, removeGroup, resolveCounts, savedCounts, scaleCounts, stripTokenData, turnCells,
+  planPlacement, planPoints, prunePlacements, readDice, relativeLayout, removeGroup, resolveCounts, savedCounts, scaleCounts, showDice, stripTokenData, turnCells,
   turnPlan} from "../scripts/encounter-data.mjs";
 
 const GRID = {sizeX: 100, sizeY: 100, type: 1};
@@ -109,6 +109,20 @@ test("formulas are checked for dice characters", () => {
   assert.equal(clampCount(-2), 0);
   assert.equal(clampCount(500), MAX_COUNT);
   assert.equal(clampCount("x"), 0);
+});
+
+test("a die may be written with W, as German speakers do", () => {
+  assert.equal(readDice(" 1W3+1 "), "1d3+1");
+  assert.equal(readDice("2w6 + W4"), "2d6 + d4");
+  assert.equal(readDice("4d6dl1"), "4d6dl1");
+  assert.equal(cleanFormula("1W3+1"), "1d3+1");
+  assert.equal(looksLikeFormula("1W3+1"), true);
+  assert.equal(looksLikeFormula("Wolf"), false);
+  assert.equal(showDice("1d3+1", "W"), "1W3+1");
+  assert.equal(showDice("4d6dl1", "W"), "4W6dl1");
+  assert.equal(showDice("1d3+1"), "1d3+1");
+  assert.equal(showDice("5", "W"), "5");
+  assert.equal(normalizeEncounter({...goblinCamp(), groups: goblinCamp().groups.map(g => ({...g, formula: "1W4"}))}).groups[0].formula, "1d4");
 });
 
 test("counts roll for groups with a formula, linked actors keep theirs", async () => {

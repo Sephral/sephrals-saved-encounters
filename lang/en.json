@@ -137,9 +137,12 @@
       "rolled": "rolled: {formula}",
       "loot": "Loot"
     },
+    "Dice": {
+      "letter": "d"
+    },
     "Preview": {
-      "place": "Click to place {name} ({count} tokens)",
-      "placeFight": "Click to place {name} and start the fight ({count} tokens)",
+      "place": "Click to place {name} ({count}\u00a0tokens)",
+      "placeFight": "Click to place {name} and start the fight ({count}\u00a0tokens)",
       "pin": "Click to pin {name} to the map",
       "keys": "Shift: no grid snap · right click or Esc: cancel"
     },

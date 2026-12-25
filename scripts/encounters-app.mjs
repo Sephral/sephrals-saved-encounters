@@ -3,7 +3,7 @@
  * pin, place again, remove, roll loot, edit and delete.
  */
 
-import {MODULE_ID, TEMPLATES, addSettingsGear, esc, imageOr, isShown, setting, t} from "./config.mjs";
+import {MODULE_ID, TEMPLATES, addSettingsGear, diceText, esc, imageOr, isShown, setting, t} from "./config.mjs";
 import {assessEncounter, badgeOf, difficultyEnabled, openDifficulty} from "./difficulty.mjs";
 import {groupSummary} from "./encounter-data.mjs";
 import {editEncounter, saveSelected} from "./editor-app.mjs";
@@ -24,7 +24,7 @@ const {ApplicationV2, HandlebarsApplicationMixin} = foundry.applications.api;
  */
 export function summaryLine(encounter) {
   return groupSummary(encounter).map(g => {
-    const count = g.formula ? g.formula : String(g.count);
+    const count = g.formula ? diceText(g.formula) : String(g.count);
     return t("SSE.Window.groupLine", {count, name: g.name});
   }).join(", ");
 }
@@ -36,7 +36,7 @@ export class EncountersApp extends HandlebarsApplicationMixin(ApplicationV2) {
     classes: ["sse-app", "sse-encounters"],
     tag: "section",
     window: {title: "SSE.Window.title", icon: "fa-solid fa-dragon", resizable: true},
-    position: {width: 600, height: 620},
+    position: {width: 660, height: 620},
     actions: {
       saveSelected: EncountersApp.#onSaveSelected,
       place: EncountersApp.#onPlace,

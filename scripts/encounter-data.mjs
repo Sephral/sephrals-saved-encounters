@@ -225,12 +225,31 @@ export function normalizeEncounter(raw) {
 /* -------------------------------------------- */
 
 /**
+ * A formula as Foundry reads it. German speakers write a die with W (1W6), Foundry only knows d.
+ * @param {*} formula
+ * @returns {string}
+ */
+export function readDice(formula) {
+  return String(formula ?? "").trim().replace(/w(?=\s*\d)/gi, "d");
+}
+
+/**
+ * A formula as people write it: the die with the letter of their language. "Drop" (dh, dl) keeps its d.
+ * @param {string} formula
+ * @param {string} [letter="d"]
+ * @returns {string}
+ */
+export function showDice(formula, letter = "d") {
+  return String(formula ?? "").replace(/d(?=\s*\d)/gi, letter);
+}
+
+/**
  * A count formula as it is kept: trimmed, and empty when it holds characters no dice formula has.
  * @param {*} formula
  * @returns {string}
  */
 export function cleanFormula(formula) {
-  const text = String(formula ?? "").trim();
+  const text = readDice(formula);
   return (text && FORMULA_CHARS.test(text)) ? text : "";
 }
 
@@ -240,7 +259,7 @@ export function cleanFormula(formula) {
  * @returns {boolean}
  */
 export function looksLikeFormula(formula) {
-  const text = String(formula ?? "").trim();
+  const text = readDice(formula);
   return !text || FORMULA_CHARS.test(text);
 }
 

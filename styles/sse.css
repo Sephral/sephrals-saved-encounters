@@ -228,6 +228,25 @@
   gap: 2px;
 }
 
+/* The name with its rating, and at the right what manages the encounter */
+.sse-topline {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.sse-topline .sse-nameline {
+  flex: 1;
+  min-width: 0;
+  min-height: 28px;
+}
+
+.sse-manage {
+  flex: none;
+  display: flex;
+  gap: 4px;
+}
+
 .sse-name {
   font-size: 14px;
   font-weight: 700;
@@ -522,6 +541,10 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
+}
+
+.sse-preview-hint strong {
+  text-wrap: balance;
 }
 
 .sse-preview-hint small {

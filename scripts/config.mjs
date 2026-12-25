@@ -3,6 +3,8 @@
  * game.i18n instead of the v14 global _loc.
  */
 
+import {showDice} from "./encounter-data.mjs";
+
 /** The id of this module. */
 export const MODULE_ID = "sephrals-saved-encounters";
 
@@ -41,6 +43,15 @@ export function setting(key) {
  */
 export function t(key, data) {
   return data ? game.i18n.format(key, data) : game.i18n.localize(key);
+}
+
+/**
+ * A count formula as the reader writes it: 1d4+1 in English, 1W4+1 in German.
+ * @param {string} formula
+ * @returns {string}
+ */
+export function diceText(formula) {
+  return showDice(formula, t("SSE.Dice.letter"));
 }
 
 /**

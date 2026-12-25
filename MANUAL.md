@@ -8,7 +8,7 @@ Saved Encounters is a tool for the GM. Players never see its windows, its encoun
 2. Click *Save selected tokens as an encounter* in the token controls on the left, or *Save selected tokens* in the encounters window. Or click *Save as encounter* in the token HUD (right click a token): it saves everything selected when the HUD's token is part of the selection, otherwise just that token.
 3. In the window that opens:
    * **Name** and **Folder.** Encounters live in the journal folder *Encounters*. Choose one of its subfolders or *New folder…* to make one.
-   * **Monsters.** One line per actor with the number of saved tokens. In *How many* you can type a number or a dice formula such as `1d4+1`. It is rolled every time you place the encounter. Empty places the tokens as saved. Unique characters (tokens linked to their actor, like a named villain) get no count: they are placed once, see [Unique characters](#unique-characters).
+   * **Monsters.** One line per actor with the number of saved tokens. In *How many* you can type a number or a dice formula such as `1d4+1` (`1W4+1` works too, the German window shows it that way). It is rolled every time you place the encounter. Empty places the tokens as saved. Unique characters (tokens linked to their actor, like a named villain) get no count: they are placed once, see [Unique characters](#unique-characters).
    * **Drop actors** from the actor sidebar or a compendium onto the monster list to add them. They join their group or start a new one and take a free square next to the others.
    * **Loot.** Drop a roll table here.
    * **Notes** for yourself: tactics, treasure, what happens when the fight turns.
